@@ -93,7 +93,12 @@ ul.tight{margin:.3em 0;padding-left:1.2em} ul.tight li{margin:.25em 0}
  nav.sticky,.btnrow,button{display:none !important}
  body{background:#fff;color:#000;font-size:11pt}
  .card,.qcard,.lesson{break-inside:avoid;border-color:#999}
- .hidden-sol,.qsol{display:block !important;background:#fff;border-color:#999}
+ /* Keep every answer, solution, hint, feedback box and score hidden on paper,
+    even if it was opened or graded on screen before printing. */
+ .hidden-sol,.qsol,.hintbox,.feedback,.scorebox{display:none !important}
+ /* Strip grading marks so the printout never shows what was right or wrong. */
+ td.correct,td.wrong{background:transparent !important}
+ .qcard.graded-correct,.qcard.graded-wrong{border-color:#999 !important;border-width:1px !important}
  section{padding-top:14px}
 }
 </style>
