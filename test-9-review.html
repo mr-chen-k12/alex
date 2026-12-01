@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Saxon Math Course 2 — Test 9 Review</title>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
+window.MathJax.typesetPromise=function(){return Promise.resolve();};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+<style>
+:root{
+--bg:#f7f5f0; --surface:#ffffff; --surface2:#f0ede6; --ink:#1c2430; --muted:#5a6572; --line:#d9d4c8;
+--navy:#1f3a5f; --teal:#0f766e; --amber:#b45309; --rust:#b3402a; --plum:#6d3b8a; --green:#2e7d32; --sky:#2563eb;
+--ok:#e6f4ea; --okink:#14532d; --bad:#fdecea; --badink:#7f1d1d;
+--l46:#0f766e; --l47:#2563eb; --l48:#b45309; --l49:#b3402a; --l50:#6d3b8a; --inv:#2e7d32;
+--radius:10px;
+}
+@media (prefers-color-scheme: dark){
+:root{--bg:#14181f; --surface:#1e242f; --surface2:#262e3c; --ink:#e8ecf1; --muted:#a7b0bd; --line:#3a4454; --ok:#17351f; --okink:#a7e8b5; --bad:#3d1a1a; --badink:#f3b0b0;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;font-size:16px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .4em}
+h1{font-size:clamp(1.7rem,4.5vw,2.5rem)}
+h2{font-size:clamp(1.35rem,3.5vw,1.8rem)}
+h3{font-size:1.15rem}
+p{margin:.4em 0}
+button,[role="button"],select,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+button{cursor:pointer;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:8px;padding:.45rem .9rem;font-size:.95rem;font-weight:600}
+button.secondary{background:var(--surface);color:var(--navy)}
+@media (prefers-color-scheme: dark){button.secondary{color:var(--ink)}}
+button:active{transform:translateY(1px)}
+input[type="text"],input[type="number"]{border:1px solid var(--line);border-radius:6px;padding:.4rem .55rem;font-size:1rem;background:var(--surface);color:var(--ink);width:100%}
+label{display:block;font-size:.92rem}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 64px}
+.hero{padding:28px 0 8px}
+.hero .sub{color:var(--muted);font-size:1.05rem;max-width:70ch}
+nav.sticky{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:2px solid var(--line);margin:16px -16px 0;padding:8px 16px;display:flex;gap:8px;flex-wrap:wrap}
+nav.sticky a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.92rem;padding:.5rem .7rem;border-radius:8px;background:var(--surface2);min-height:2.25rem;display:inline-flex;align-items:center}
+nav.sticky a:hover{outline:2px solid var(--navy)}
+section{padding-top:36px;scroll-margin-top:70px}
+.sec-intro{color:var(--muted);max-width:75ch}
+.grid{display:grid;gap:14px}
+.grid.cols2{grid-template-columns:1fr}
+.grid.cols3{grid-template-columns:1fr}
+@media(min-width:720px){.grid.cols2{grid-template-columns:1fr 1fr}.grid.cols3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.card h3{margin-bottom:.25em}
+.ref-card{border-top:5px solid var(--navy)}
+.lesson{border-top:6px solid var(--navy)}
+.lesson.l46{border-top-color:var(--l46)} .lesson.l47{border-top-color:var(--l47)} .lesson.l48{border-top-color:var(--l48)} .lesson.l49{border-top-color:var(--l49)} .lesson.l50{border-top-color:var(--l50)} .lesson.inv{border-top-color:var(--inv)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.15rem .5rem;border-radius:999px;background:var(--surface2);color:var(--muted);margin-bottom:6px}
+.example{background:var(--surface2);border-radius:8px;padding:10px 12px;margin:8px 0}
+.example b.lbl{display:block;font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--surface2)}
+.table-scroll{overflow-x:auto}
+.hidden-sol{display:none;background:var(--ok);color:var(--ink);border:1px solid var(--green);border-radius:8px;padding:10px 12px;margin-top:8px}
+.hidden-sol.show{display:block}
+.hintbox{display:none;background:#fff7e0;color:#3d2e00;border:1px solid #d9a400;border-radius:8px;padding:8px 12px;margin-top:8px;font-size:.95rem}
+@media (prefers-color-scheme: dark){.hintbox{background:#33301a;color:#f5e6a8}}
+.hintbox.show{display:block}
+.feedback{font-weight:700;margin-top:8px;min-height:1.3em}
+.feedback.good{color:var(--okink)} .feedback.bad{color:var(--badink)}
+td.correct{background:var(--ok)} td.wrong{background:var(--bad)}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:10px 0;padding:10px 14px}
+legend{font-weight:700;padding:0 6px}
+.radio-row{display:flex;align-items:flex-start;gap:8px;padding:8px 6px;min-height:2.5rem}
+.radio-row input{margin-top:4px;width:20px;height:20px;flex:none}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:14px 0}
+.qcard .qhead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.qnum{font-weight:800;font-family:Georgia,serif}
+.qsol{display:none;margin-top:10px}
+.qsol.show{display:block}
+.qcard.graded-correct{border-color:var(--green);border-width:2px}
+.qcard.graded-wrong{border-color:#c0392b;border-width:2px}
+.scorebox{background:var(--surface);border:2px solid var(--navy);border-radius:var(--radius);padding:16px 18px;margin:16px 0;display:none}
+.scorebox.show{display:block}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+figure{margin:10px 0;text-align:center}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:4px}
+svg{max-width:100%;height:auto}
+.small{font-size:.9rem;color:var(--muted)}
+.kbd-note{font-size:.9rem}
+ul.tight{margin:.3em 0;padding-left:1.2em} ul.tight li{margin:.25em 0}
+@media print{
+ nav.sticky,.btnrow,button{display:none !important}
+ body{background:#fff;color:#000;font-size:11pt}
+ .card,.qcard,.lesson{break-inside:avoid;border-color:#999}
+ .hidden-sol,.qsol{display:block !important;background:#fff;border-color:#999}
+ section{padding-top:14px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<h1>Saxon Math Course 2 — Test 9 Review</h1>
+<p class="sub">Lessons 46–50, Investigation 5 (histograms), and cumulative skills. Study the worked examples, try the drills, then take the 20-question practice test. Drill answers and test solutions stay hidden until you check or grade — try each problem first.</p>
+</header>
+<nav class="sticky" aria-label="Review sections">
+<a href="#reference">1 · Formulas &amp; Reference</a>
+<a href="#lessons">2 · Lessons 46–50</a>
+<a href="#drills">3 · Practice Drills</a>
+<a href="#cumulative">4 · Cumulative Review</a>
+<a href="#test">5 · Practice Test 9</a>
+</nav>
+
+<!-- ============ SECTION 1 ============ -->
+<section id="reference">
+<h2>1 · Quick Formula &amp; Reference Sheet</h2>
+<p class="sec-intro">Keep this page open while you work. Everything on Test 9 traces back to one of these facts.</p>
+<div class="grid cols2">
+<div class="card ref-card"><h3>Rates (Lesson 46)</h3>
+<p>\(r=\dfrac{d}{t}\), &nbsp; \(d=rt\), &nbsp; \(t=\dfrac{d}{r}\)</p>
+<p>Unit price \(=\) total price \(\div\) number of units. “Per” means <em>divide</em>.</p></div>
+<div class="card ref-card"><h3>Exponents &amp; Powers of 10 (Lesson 47)</h3>
+<p>\(a^x\cdot a^y=a^{x+y}\) &nbsp;·&nbsp; \(a^x\div a^y=a^{x-y}\) &nbsp;·&nbsp; \((a^x)^y=a^{xy}\)</p>
+<p>\(10^0=1\). Multiply by \(10^n\): decimal moves <b>right</b> \(n\) places. Divide by \(10^n\): moves <b>left</b>.</p></div>
+<div class="card ref-card"><h3>Fraction–Decimal–Percent (Lesson 48)</h3>
+<p>To percent: multiply by \(100\%\). Percent \(\to\) decimal: divide by 100. Percent \(\to\) fraction: put over 100 and simplify. Remember \(100\%=1\).</p></div>
+<div class="card ref-card"><h3>Mixed Measures (Lesson 49)</h3>
+<p>\(12\text{ in.}=1\text{ ft}\) · \(3\text{ ft}=1\text{ yd}\) · \(60\text{ s}=1\text{ min}\) · \(60\text{ min}=1\text{ hr}\) · \(24\text{ hr}=1\text{ day}\)</p>
+<p>Add, then regroup right to left. Subtract by borrowing from the next larger unit.</p></div>
+<div class="card ref-card"><h3>Unit Multipliers (Lesson 50)</h3>
+<p>Given measure \(\times\) unit multiplier \(=\) converted measure. A unit multiplier equals 1. Choose it so the unwanted unit <b>cancels</b> diagonally.</p></div>
+<div class="card ref-card"><h3>Histograms, Angles, Probability, Area</h3>
+<p>Histogram: equal intervals, <b>no gaps</b> between bars, frequency on the vertical axis.</p>
+<p>Triangle angles sum to \(180^\circ\); supplementary \(180^\circ\); complementary \(90^\circ\); angles around a point / central angles total \(360^\circ\).</p>
+<p>Probability \(=\dfrac{\text{favorable outcomes}}{\text{total outcomes}}\). Triangle area \(A=\tfrac12bh\); rectangle \(A=lw\); perimeter \(=\) sum of side lengths.</p></div>
+</div>
+</section>
+
+<!-- ============ SECTION 2 ============ -->
+<section id="lessons">
+<h2>2 · Lesson-by-Lesson Breakdown &amp; Worked Examples</h2>
+<p class="sec-intro">Worked examples show their steps — these are for studying. The drills and test in Sections 3 and 5 hide answers until you try them.</p>
+
+<div class="card lesson l46">
+<span class="tag">Lesson 46</span><h3>Rates</h3>
+<p>A <b>rate</b> is a ratio of two different measures. “Per” means division — miles <em>per</em> hour is miles \(\div\) hours. Use rates to find average speed, mileage, pay, unit price, fuel range, distance, and arrival time.</p>
+<div class="example"><b class="lbl">Average speed</b> \(390\text{ mi}\div 6\text{ hr}=65\) mph, since \(r=d/t\).</div>
+<div class="example"><b class="lbl">Mileage rate</b> \(390\text{ mi}\div 15\text{ gal}=26\) mpg.</div>
+<div class="example"><b class="lbl">Pay rate &amp; total pay</b> \(\$480\div 30\text{ hr}=\$16\) per hour. For 40 hours: \(40\times \$16.00=\$640.00\).</div>
+<div class="example"><b class="lbl">Unit price</b> 24-oz cereal for \(\$3.60\): \(\$3.60\div24=\$0.15\) per oz \(=15¢\) per oz. Extension: 32 oz costs \(32\times15¢=\$4.80\).</div>
+<div class="example"><b class="lbl">Fuel range</b> \(12\text{ gal}\times26\text{ mpg}=312\) miles — enough for a 280-mile trip.</div>
+<div class="example"><b class="lbl">Distance &amp; arrival time</b> 180 miles at 60 mph: \(t=180\div60=3\) hours. Leave at 9:00 a.m., arrive at <b>12:00 p.m. (noon)</b>. Riding 7 hours at 12 mph: \(d=rt=12\times7=84\) miles.</div>
+</div>
+
+<div class="card lesson l47" style="margin-top:14px">
+<span class="tag">Lesson 47</span><h3>Powers of 10 &amp; Rules of Exponents</h3>
+<p>For positive powers of 10, the exponent equals the number of zeros: \(10^3=1000\). And \(10^0=1\).</p>
+<div class="table-scroll"><table>
+<tr><th>Place</th><th>Ones</th><th>Tens</th><th>Hundreds</th><th>Thousands</th><th>Millions</th><th>Billions</th><th>Trillions</th><th>Hundred trillions</th></tr>
+<tr><td>Power</td><td>\(10^0\)</td><td>\(10^1\)</td><td>\(10^2\)</td><td>\(10^3\)</td><td>\(10^6\)</td><td>\(10^9\)</td><td>\(10^{12}\)</td><td>\(10^{14}\)</td></tr>
+</table></div>
+<p class="small">Million \(=10^6\), billion \(=10^9\), trillion \(=10^{12}\). The chart runs from ones \((10^0)\) through hundred trillions \((10^{14})\).</p>
+<div class="example"><b class="lbl">Exponent rules (same base)</b> \(2^4\times2^2=2^{4+2}=2^6\) &nbsp;·&nbsp; \(2^4\div2^2=2^{4-2}=2^2\) &nbsp;·&nbsp; \((2^4)^2=2^{4\cdot2}=2^8\)</div>
+<div class="example"><b class="lbl">Shifting decimals</b> \(46.235\times10^2=4623.5\) (right 2) &nbsp;·&nbsp; \(4.75\div10^3=0.00475\) (left 3) &nbsp;·&nbsp; \(3.5\div10^4=0.00035\) (left 4)</div>
+<div class="example"><b class="lbl">Worded numbers → standard form</b> \(2\tfrac12\) billion \(=2.5\times10^9=2{,}500{,}000{,}000\). Practice answers: 2.5 million \(=2{,}500{,}000\); 15 billion \(=15{,}000{,}000{,}000\); 1.6 trillion \(=1{,}600{,}000{,}000{,}000\); <b>134.8 million \(=134{,}800{,}000\)</b>.</div>
+<div class="example"><b class="lbl">Expanded notation</b> \(456=(4\times10^2)+(5\times10^1)+(6\times10^0)\)</div>
+</div>
+
+<div class="card lesson l48" style="margin-top:14px">
+<span class="tag">Lesson 48</span><h3>Fraction–Decimal–Percent Equivalents</h3>
+<p>Since \(100\%=1\), multiplying by \(100\%\) changes the form, not the value. Percent \(\to\) decimal: divide by 100. Percent \(\to\) fraction: write over 100 and simplify.</p>
+<div class="table-scroll"><table>
+<tr><th>Fraction</th><th>Decimal</th><th>Percent</th><th>Note</th></tr>
+<tr><td>\(\frac7{10}\)</td><td>\(0.7\)</td><td>\(70\%\)</td><td>—</td></tr>
+<tr><td>\(\frac23\)</td><td>\(0.\overline6\)</td><td>\(66\frac23\%\)</td><td>repeating decimal, mixed-number percent</td></tr>
+<tr><td>\(\frac13\)</td><td>\(0.\overline3\)</td><td>\(33\frac13\%\)</td><td>repeating decimal</td></tr>
+<tr><td>\(\frac45\)</td><td>\(0.8\)</td><td>\(80\%\)</td><td>—</td></tr>
+<tr><td>\(1\frac12\)</td><td>\(1.5\)</td><td>\(150\%\)</td><td>percents can exceed \(100\%\)</td></tr>
+<tr><td>\(\frac35\)</td><td>\(0.6\)</td><td>\(60\%\)</td><td>from \(60\%=0.6=\frac35\)</td></tr>
+<tr><td>\(\frac21=2\)</td><td>\(2\)</td><td>\(200\%\)</td><td>whole numbers as percents</td></tr>
+</table></div>
+</div>
+
+<div class="card lesson l49" style="margin-top:14px">
+<span class="tag">Lesson 49</span><h3>Adding and Subtracting Mixed Measures</h3>
+<p>Line up like units in columns. <b>Add</b> each column, then regroup (simplify) from right to left. <b>Subtract:</b> if the top number is smaller, convert 1 of the next larger unit. Check a subtraction by adding the answer back.</p>
+<div class="example"><b class="lbl">Length addition</b> \(1\text{ yd }2\text{ ft }7\text{ in.}+2\text{ yd }2\text{ ft }8\text{ in.}=3\text{ yd }4\text{ ft }15\text{ in.}= \mathbf{4\text{ yd }2\text{ ft }3\text{ in.}}\) (15 in. \(=1\) ft 3 in.; then 5 ft \(=1\) yd 2 ft)</div>
+<div class="example"><b class="lbl">Time addition</b> \(2\text{ hr }40\text{ min }35\text{ s}+1\text{ hr }45\text{ min }50\text{ s}=3\text{ hr }85\text{ min }85\text{ s}=\mathbf{4\text{ hr }26\text{ min }25\text{ s}}\)</div>
+<div class="example"><b class="lbl">Time subtraction</b> \(5\text{ days }10\text{ hr }15\text{ min}-1\text{ day }15\text{ hr }40\text{ min}=\mathbf{3\text{ days }18\text{ hr }35\text{ min}}\) (borrow 1 hr \(=60\) min, then 1 day \(=24\) hr)</div>
+<div class="example"><b class="lbl">Length subtraction — double borrowing</b> \(4\text{ yd }3\text{ in.}-2\text{ yd }1\text{ ft }8\text{ in.}=\mathbf{1\text{ yd }1\text{ ft }7\text{ in.}}\) (borrow 1 yd \(=3\) ft, then 1 ft \(=12\) in.)</div>
+<div class="example"><b class="lbl">Convert &amp; simplify</b> \(70\text{ in.}=5\text{ ft }10\text{ in.}\) &nbsp;·&nbsp; \(6\text{ ft }3\text{ in.}=75\text{ in.}\) &nbsp;·&nbsp; \(5\text{ ft }20\text{ in.}=6\text{ ft }8\text{ in.}\)</div>
+</div>
+
+<div class="card lesson l50" style="margin-top:14px">
+<span class="tag">Lesson 50</span><h3>Unit Multipliers and Unit Conversion</h3>
+<p>A <b>unit multiplier</b> is a fraction equal to 1 built from equivalent measures — multiplying by it uses the Identity Property, so only the unit changes. Pick the form that cancels the given unit. You can also cancel (reduce) numbers before multiplying.</p>
+<div class="example"><b class="lbl">The pair for \(3\text{ ft}=1\text{ yd}\)</b> \(\dfrac{3\text{ ft}}{1\text{ yd}}\) and \(\dfrac{1\text{ yd}}{3\text{ ft}}\) — both equal 1.</div>
+<div class="example"><b class="lbl">Basic conversions</b> \(5\text{ ft}\cdot\dfrac{12\text{ in.}}{1\text{ ft}}=60\text{ in.}\) &nbsp;·&nbsp; \(96\text{ in.}\cdot\dfrac{1\text{ ft}}{12\text{ in.}}=8\text{ ft}\) &nbsp;·&nbsp; \(240\text{ yd}\times\dfrac{3\text{ ft}}{1\text{ yd}}=720\text{ ft}\) &nbsp;·&nbsp; \(240\text{ ft}\times\dfrac{1\text{ yd}}{3\text{ ft}}=80\text{ yd}\)</div>
+<div class="example"><b class="lbl">Metric / customary (approximate!)</b> \(100\text{ m}\times\dfrac{1.1\text{ yd}}{1\text{ m}}\approx110\text{ yd}\) — use \(\approx\) because \(1\text{ m}\approx1.1\text{ yd}\).</div>
+<div class="example"><b class="lbl">Converting rates</b> \(\dfrac{9\text{ yd}}{1\text{ sec}}\times\dfrac{3\text{ ft}}{1\text{ yd}}=\dfrac{27\text{ ft}}{1\text{ sec}}\) &nbsp;·&nbsp; \(60\ \dfrac{\text{beats}}{\text{min}}\times\dfrac{60\text{ min}}{1\text{ hr}}=3600\) beats/hr &nbsp;·&nbsp; 20 miles/gallon \(=5\) miles/quart &nbsp;·&nbsp; 1 mile in 6 min \(=10\) mph</div>
+<div class="example"><b class="lbl">More book conversions</b> \(10\text{ yd}=360\text{ in.}\) &nbsp;·&nbsp; \(24\text{ ft}=8\text{ yd}\) &nbsp;·&nbsp; \(160\text{ mm}=16\text{ cm}\) &nbsp;·&nbsp; \(20\text{ in.}=50.8\text{ cm}\), so \(20\text{ in.}&gt;50\text{ cm}\)</div>
+</div>
+
+<div class="card lesson inv" style="margin-top:14px">
+<span class="tag">Investigation 5 · Preview</span><h3>Histograms</h3>
+<p>Rotate a stem-and-leaf plot \(90^\circ\) and its leaves stack up like bars — that picture is a <b>histogram</b>. Rules: equal-sized intervals, <b>no spaces</b> between bars, frequency on the vertical axis. A <b>scale break</b> (zigzag) can skip unused numbers.</p>
+<figure>
+<svg viewBox="0 0 520 250" role="img" aria-label="Histogram of test scores with frequencies 0, 0, 6, 10, 12, 7 for intervals 0 to 9 through 50 to 59">
+<polyline points="60,210 460,210" fill="none" stroke="currentColor" stroke-width="2"/>
+<polyline points="60,210 60,20" fill="none" stroke="currentColor" stroke-width="2"/>
+<rect x="192" y="143" width="66" height="67" fill="#2e7d32" opacity="0.75"/>
+<rect x="258" y="99" width="66" height="111" fill="#2e7d32" opacity="0.75"/>
+<rect x="324" y="77" width="66" height="133" fill="#2e7d32" opacity="0.75"/>
+<rect x="390" y="132" width="66" height="78" fill="#2e7d32" opacity="0.75"/>
+<text x="93" y="228" font-size="12" text-anchor="middle" fill="currentColor">0–9</text>
+<text x="159" y="228" font-size="12" text-anchor="middle" fill="currentColor">10–19</text>
+<text x="226" y="228" font-size="12" text-anchor="middle" fill="currentColor">20–29</text>
+<text x="292" y="228" font-size="12" text-anchor="middle" fill="currentColor">30–39</text>
+<text x="358" y="228" font-size="12" text-anchor="middle" fill="currentColor">40–49</text>
+<text x="424" y="228" font-size="12" text-anchor="middle" fill="currentColor">50–59</text>
+<text x="225" y="135" font-size="13" text-anchor="middle" fill="currentColor">6</text>
+<text x="291" y="91" font-size="13" text-anchor="middle" fill="currentColor">10</text>
+<text x="357" y="69" font-size="13" text-anchor="middle" fill="currentColor">12</text>
+<text x="423" y="124" font-size="13" text-anchor="middle" fill="currentColor">7</text>
+<text x="30" y="120" font-size="12" fill="currentColor" transform="rotate(-90 30 120)" text-anchor="middle">Frequency</text>
+<text x="260" y="246" font-size="12" text-anchor="middle" fill="currentColor">Score interval</text>
+</svg>
+<figcaption>“Scores on Test” from the book: intervals 0–9 … 50–59 have frequencies 0, 0, 6, 10, 12, 7. The first two bars have height 0.</figcaption>
+</figure>
+<p><b>Your task (try it, then check):</b> Rebuild this data as a histogram with intervals 21–28, 29–36, 37–44, 45–52, 53–60, and draw a break in the horizontal scale between 0 and 21.</p>
+<button type="button" class="secondary" data-toggle="hist-answer">Show answer frequencies</button>
+<div class="hidden-sol" id="hist-answer"><p>Frequencies for 21–28, 29–36, 37–44, 45–52, 53–60 are <b>6, 8, 10, 8, 3</b> (total 35, matching the book’s data). Bars touch each other, and the axis shows a zigzag break before 21.</p></div>
+</div>
+</section>
+
+<!-- ============ SECTION 3 ============ -->
+<section id="drills">
+<h2>3 · Interactive Practice Drills</h2>
+<p class="sec-intro">Type or choose an answer for every row, then check. Green means correct; red means try again — the explanation appears after you check.</p>
+
+<div class="card">
+<h3>Drill A · Fraction–Decimal–Percent Table</h3>
+<p>Fill in every blank cell, then tap <b>Check Table</b>. Type percents with a % sign (for example <i>50%</i>), repeating decimals like <i>0.666…</i> or <i>0.6 repeating</i>, and fractions like <i>1/2</i>.</p>
+<div class="table-scroll"><table id="fdp-table">
+<tr><th>Given</th><th>Fraction</th><th>Decimal</th><th>Percent</th></tr>
+<tr><td>\(\frac23\)</td><td>—</td><td><input type="text" data-fdp data-accept="0.666|0.67|0.6repeating|0.6666|2/3decimal" aria-label="Decimal for two thirds"></td><td><input type="text" data-fdp data-accept="66 2/3%|66.6%|66.7%|66 2/3" aria-label="Percent for two thirds"></td></tr>
+<tr><td>\(1.1\)</td><td><input type="text" data-fdp data-accept="11/10|1 1/10" aria-label="Fraction for 1.1"></td><td>—</td><td><input type="text" data-fdp data-accept="110%" aria-label="Percent for 1.1"></td></tr>
+<tr><td>\(4\%\)</td><td><input type="text" data-fdp data-accept="1/25" aria-label="Fraction for 4 percent"></td><td><input type="text" data-fdp data-accept="0.04" aria-label="Decimal for 4 percent"></td><td>—</td></tr>
+<tr><td>\(3\)</td><td><input type="text" data-fdp data-accept="3/1" aria-label="Fraction for 3"></td><td>—</td><td><input type="text" data-fdp data-accept="300%" aria-label="Percent for 3"></td></tr>
+<tr><td>\(\frac12\)</td><td>—</td><td><input type="text" data-fdp data-accept="0.5|0.50" aria-label="Decimal for one half"></td><td><input type="text" data-fdp data-accept="50%" aria-label="Percent for one half"></td></tr>
+<tr><td>\(0.1\)</td><td><input type="text" data-fdp data-accept="1/10" aria-label="Fraction for 0.1"></td><td>—</td><td><input type="text" data-fdp data-accept="10%" aria-label="Percent for 0.1"></td></tr>
+<tr><td>\(25\%\)</td><td><input type="text" data-fdp data-accept="1/4" aria-label="Fraction for 25 percent"></td><td><input type="text" data-fdp data-accept="0.25" aria-label="Decimal for 25 percent"></td><td>—</td></tr>
+<tr><td>\(\frac41\)</td><td>—</td><td><input type="text" data-fdp data-accept="4|4.0" aria-label="Decimal for four over one"></td><td><input type="text" data-fdp data-accept="400%" aria-label="Percent for four over one"></td></tr>
+</table></div>
+<div class="btnrow"><button type="button" id="fdp-check">Check Table</button><button type="button" class="secondary" id="fdp-reset">Clear Table</button></div>
+<p class="feedback" id="fdp-feedback" aria-live="polite"></p>
+<div class="hidden-sol" id="fdp-explain"><p><b>How each row works:</b> \(\frac23=0.\overline6=66\frac23\%\); \(1.1=\frac{11}{10}=110\%\); \(4\%=\frac{4}{100}=\frac1{25}=0.04\); \(3=\frac31=300\%\); \(\frac12=0.5=50\%\); \(0.1=\frac1{10}=10\%\); \(25\%=\frac14=0.25\); \(\frac41=4=400\%\). Move the decimal two places (multiply or divide by 100) to switch between decimal and percent.</p></div>
+</div>
+
+<div class="card" style="margin-top:14px">
+<h3>Drill B · Unit Multiplier Selector</h3>
+<p>For each conversion, choose the multiplier that cancels the given unit, then check. Watch the units cross out.</p>
+<div id="um-list"></div>
+</div>
+
+<div class="card" style="margin-top:14px">
+<h3>Drill C · Mixed-Measure Practice</h3>
+<p>Work each problem on paper first. Then open <b>Show regrouping / borrowing steps</b> to compare your work line by line.</p>
+<div id="mm-list"></div>
+</div>
+</section>
+
+<!-- ============ SECTION 4 ============ -->
+<section id="cumulative">
+<h2>4 · Cumulative Skills Mini-Review</h2>
+<p class="sec-intro">Test 9 is mostly Lessons 46–50, but about a third of it reaches back. Each card has a quick refresher and a practice item — answers stay hidden until you open them.</p>
+<div class="grid cols2" id="cum-grid"></div>
+</section>
+
+<!-- ============ SECTION 5 ============ -->
+<section id="test">
+<h2>5 · Full Simulated Test 9 — Practice Quiz</h2>
+<p class="sec-intro">20 questions: 14 on Lessons 46–50 and 6 cumulative. Use the Hint button if you get stuck (hints don’t affect your score). When you finish, tap <b>Grade Test</b> to see your percentage, which lessons to review, and a full worked solution for every question.</p>
+<div class="btnrow">
+<button type="button" class="grade-btn">Grade Test</button>
+<button type="button" class="secondary reset-btn">Reset / Try Again</button>
+</div>
+<div class="scorebox" id="scorebox" aria-live="polite">
+<h3 id="score-title">Your score</h3>
+<p id="score-detail"></p>
+<p id="score-weak"></p>
+</div>
+<div id="quiz"></div>
+<div class="btnrow">
+<button type="button" class="grade-btn">Grade Test</button>
+<button type="button" class="secondary reset-btn">Reset / Try Again</button>
+</div>
+<p class="feedback" id="grade-feedback" aria-live="polite"></p>
+</section>
+
+<footer style="margin-top:40px;border-top:1px solid var(--line);padding-top:14px">
+<p class="small">Saxon Math Course 2 · Test 9 Review — Lessons 46–50, Investigation 5 preview, and cumulative skills. Tip: print this page (Section 1 makes a handy formula sheet) and re-take the practice test until you can hit 90% without hints.</p>
+</footer>
+</div>
+
+<script>
+function norm(s){return (s||'').toLowerCase().replace(/[$,%¢\s]/g,'').replace(/,/g,'').replace(/…/g,'').replace(/\.\.\./g,'').trim();}
+function normLoose(s){return norm(s).replace(/repeating/g,'6').replace(/0\.6666/g,'0.666').replace(/0\.67/g,'0.666');}
+document.querySelectorAll('[data-toggle]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.getAttribute('data-toggle'));
+    var open=el.classList.toggle('show');
+    b.textContent=open?b.textContent.replace('Show','Hide'):b.textContent.replace('Hide','Show');
+    if(window.MathJax&&open){MathJax.typesetPromise([el]);}
+  });
+});
+
+/* ---- Drill A: FDP table ---- */
+document.getElementById('fdp-check').addEventListener('click',function(){
+  var inputs=document.querySelectorAll('[data-fdp]'),right=0;
+  inputs.forEach(function(inp){
+    var accepts=inp.getAttribute('data-accept').split('|').map(normLoose);
+    var ok=accepts.indexOf(normLoose(inp.value))>-1;
+    inp.closest('td').className=ok?'correct':'wrong';
+    if(ok)right++;
+  });
+  var fb=document.getElementById('fdp-feedback');
+  fb.textContent='You got '+right+' of '+inputs.length+' cells correct.'+(right===inputs.length?' Perfect table!':' Fix the red cells and check again.');
+  fb.className='feedback '+(right===inputs.length?'good':'bad');
+  document.getElementById('fdp-explain').classList.add('show');
+  if(window.MathJax){MathJax.typesetPromise();}
+});
+document.getElementById('fdp-reset').addEventListener('click',function(){
+  document.querySelectorAll('[data-fdp]').forEach(function(i){i.value='';i.closest('td').className='';});
+  document.getElementById('fdp-feedback').textContent='';
+  document.getElementById('fdp-explain').classList.remove('show');
+});
+
+/* ---- Drill B: Unit multipliers ---- */
+var umProblems=[
+ {q:'Convert 160 mm to cm. \\(10\\text{ mm}=1\\text{ cm}\\)',given:'160\\text{ mm}',unitFrom:'mm',unitTo:'cm',
+  options:['\\(\\dfrac{1\\text{ cm}}{10\\text{ mm}}\\)','\\(\\dfrac{10\\text{ mm}}{1\\text{ cm}}\\)','\\(\\dfrac{10\\text{ cm}}{1\\text{ mm}}\\)'],correct:0,
+  work:'\\(160\\ \\cancel{\\text{mm}}\\times\\dfrac{1\\text{ cm}}{10\\ \\cancel{\\text{mm}}}=\\mathbf{16\\text{ cm}}\\). The mm units cancel diagonally, leaving cm.'},
+ {q:'Convert 60 beats/min to beats/hr.',given:'\\(\\dfrac{60\\text{ beats}}{1\\text{ min}}\\)',unitFrom:'min',unitTo:'hr',
+  options:['\\(\\dfrac{1\\text{ hr}}{60\\text{ min}}\\)','\\(\\dfrac{60\\text{ min}}{1\\text{ hr}}\\)','\\(\\dfrac{60\\text{ hr}}{1\\text{ min}}\\)'],correct:1,
+  work:'\\(\\dfrac{60\\text{ beats}}{1\\ \\cancel{\\text{min}}}\\times\\dfrac{60\\ \\cancel{\\text{min}}}{1\\text{ hr}}=\\mathbf{3600\\text{ beats/hr}}\\). Minutes cancel; beats stay on top.'},
+ {q:'Convert 240 yd to ft. \\(1\\text{ yd}=3\\text{ ft}\\)',given:'240\\text{ yd}',unitFrom:'yd',unitTo:'ft',
+  options:['\\(\\dfrac{1\\text{ yd}}{3\\text{ ft}}\\)','\\(\\dfrac{3\\text{ yd}}{1\\text{ ft}}\\)','\\(\\dfrac{3\\text{ ft}}{1\\text{ yd}}\\)'],correct:2,
+  work:'\\(240\\ \\cancel{\\text{yd}}\\times\\dfrac{3\\text{ ft}}{1\\ \\cancel{\\text{yd}}}=\\mathbf{720\\text{ ft}}\\). Yards cancel, feet remain.'},
+ {q:'Convert 20 miles/gallon to miles/quart. \\(1\\text{ gal}=4\\text{ qt}\\)',given:'\\(\\dfrac{20\\text{ mi}}{1\\text{ gal}}\\)',unitFrom:'gal',unitTo:'qt',
+  options:['\\(\\dfrac{1\\text{ gal}}{4\\text{ qt}}\\)','\\(\\dfrac{4\\text{ qt}}{1\\text{ gal}}\\)','\\(\\dfrac{1\\text{ qt}}{4\\text{ gal}}\\)'],correct:0,
+  work:'\\(\\dfrac{20\\text{ mi}}{1\\ \\cancel{\\text{gal}}}\\times\\dfrac{1\\ \\cancel{\\text{gal}}}{4\\text{ qt}}=\\dfrac{20}{4}=\\mathbf{5\\text{ miles/quart}}\\). Gallons cancel.'}
+];
+var umList=document.getElementById('um-list');
+umProblems.forEach(function(p,pi){
+  var div=document.createElement('div');div.style.marginBottom='18px';
+  var opts=p.options.map(function(o,oi){return '<label class="radio-row"><input type="radio" name="um'+pi+'" value="'+oi+'"><span>'+o+'</span></label>';}).join('');
+  div.innerHTML='<p><b>'+(pi+1)+'. '+p.q+'</b></p><fieldset><legend>Choose the unit multiplier</legend>'+opts+'</fieldset><div class="btnrow"><button type="button" data-um-check="'+pi+'">Check</button></div><p class="feedback" id="um-fb-'+pi+'" aria-live="polite"></p><div class="hidden-sol" id="um-sol-'+pi+'"><p>'+p.work+'</p></div>';
+  umList.appendChild(div);
+});
+umList.addEventListener('click',function(e){
+  var b=e.target.closest('[data-um-check]');if(!b)return;
+  var pi=+b.getAttribute('data-um-check'),p=umProblems[pi];
+  var sel=document.querySelector('input[name="um'+pi+'"]:checked');
+  var fb=document.getElementById('um-fb-'+pi);
+  if(!sel){fb.textContent='Pick a multiplier first.';fb.className='feedback bad';return;}
+  var ok=+sel.value===p.correct;
+  fb.textContent=ok?'Correct — that multiplier cancels the given unit.':'Not quite. The given unit must be on the bottom of the multiplier so it cancels.';
+  fb.className='feedback '+(ok?'good':'bad');
+  if(ok){document.getElementById('um-sol-'+pi).classList.add('show');if(window.MathJax){MathJax.typesetPromise();}}
+});
+
+/* ---- Drill C: Mixed measures ---- */
+var mmProblems=[
+ {q:'Add: \\(1\\text{ yd }2\\text{ ft }7\\text{ in.}+2\\text{ yd }2\\text{ ft }8\\text{ in.}\\)',
+  steps:'Add columns: \\(3\\text{ yd }4\\text{ ft }15\\text{ in.}\\) Regroup inches: \\(15\\text{ in.}=1\\text{ ft }3\\text{ in.}\\), giving \\(3\\text{ yd }5\\text{ ft }3\\text{ in.}\\) Regroup feet: \\(5\\text{ ft}=1\\text{ yd }2\\text{ ft}\\). <b>Answer: \\(4\\text{ yd }2\\text{ ft }3\\text{ in.}\\)</b>'},
+ {q:'Add: \\(2\\text{ hr }40\\text{ min }35\\text{ s}+1\\text{ hr }45\\text{ min }50\\text{ s}\\)',
+  steps:'Add columns: \\(3\\text{ hr }85\\text{ min }85\\text{ s}\\). Regroup seconds: \\(85\\text{ s}=1\\text{ min }25\\text{ s}\\) → \\(3\\text{ hr }86\\text{ min }25\\text{ s}\\). Regroup minutes: \\(86\\text{ min}=1\\text{ hr }26\\text{ min}\\). <b>Answer: \\(4\\text{ hr }26\\text{ min }25\\text{ s}\\)</b>'},
+ {q:'Subtract: \\(5\\text{ days }10\\text{ hr }15\\text{ min}-1\\text{ day }15\\text{ hr }40\\text{ min}\\)',
+  steps:'Minutes: \\(15<40\\), so borrow \\(1\\text{ hr}=60\\text{ min}\\): \\(10\\text{ hr}\\to9\\text{ hr}\\), \\(15\\text{ min}\\to75\\text{ min}\\); \\(75-40=35\\text{ min}\\). Hours: \\(9<15\\), so borrow \\(1\\text{ day}=24\\text{ hr}\\): \\(5\\text{ days}\\to4\\text{ days}\\), \\(9\\text{ hr}\\to33\\text{ hr}\\); \\(33-15=18\\text{ hr}\\). Days: \\(4-1=3\\). <b>Answer: \\(3\\text{ days }18\\text{ hr }35\\text{ min}\\)</b>'},
+ {q:'Subtract: \\(4\\text{ yd }3\\text{ in.}-2\\text{ yd }1\\text{ ft }8\\text{ in.}\\)',
+  steps:'Inches: \\(3<8\\). There are \\(0\\) ft to borrow from, so first borrow \\(1\\text{ yd}=3\\text{ ft}\\): \\(3\\text{ yd }3\\text{ ft }3\\text{ in.}\\) Then borrow \\(1\\text{ ft}=12\\text{ in.}\\): \\(3\\text{ yd }2\\text{ ft }15\\text{ in.}\\) Subtract: \\(15-8=7\\text{ in.}\\), \\(2-1=1\\text{ ft}\\), \\(3-2=1\\text{ yd}\\). <b>Answer: \\(1\\text{ yd }1\\text{ ft }7\\text{ in.}\\)</b>'},
+ {q:'Simplify: \\(5\\text{ ft }20\\text{ in.}\\)',
+  steps:'\\(20\\text{ in.}=1\\text{ ft }8\\text{ in.}\\), so add the extra foot: <b>\\(6\\text{ ft }8\\text{ in.}\\)</b>'},
+ {q:'Convert: \\(70\\text{ in.}\\) to feet and inches',
+  steps:'\\(70\\div12=5\\) remainder \\(10\\), so <b>\\(70\\text{ in.}=5\\text{ ft }10\\text{ in.}\\)</b>'}
+];
+var mmList=document.getElementById('mm-list');
+mmProblems.forEach(function(p,i){
+  var d=document.createElement('div');d.style.marginBottom='14px';
+  d.innerHTML='<p><b>'+(i+1)+'. '+p.q+'</b></p><button type="button" class="secondary" data-mm="'+i+'">Show regrouping / borrowing steps</button><div class="hidden-sol" id="mm-sol-'+i+'"><p>'+p.steps+'</p></div>';
+  mmList.appendChild(d);
+});
+mmList.addEventListener('click',function(e){
+  var b=e.target.closest('[data-mm]');if(!b)return;
+  var el=document.getElementById('mm-sol-'+b.getAttribute('data-mm'));
+  var open=el.classList.toggle('show');
+  b.textContent=open?'Hide steps':'Show regrouping / borrowing steps';
+  if(open&&window.MathJax){MathJax.typesetPromise([el]);}
+});
+
+/* ---- Section 4: Cumulative cards ---- */
+var cumCards=[
+ {t:'Proportions & one-step equations',r:'Cross-multiply \\(\\frac{a}{b}=\\frac{c}{d}\\Rightarrow ad=bc\\). For one-step equations, undo the operation (add/subtract, multiply/divide) on both sides.',q:'Solve \\(\\frac{x}{9}=\\frac{8}{12}\\).',a:'\\(12x=72\\), so \\(x=6\\). Check: \\(\\frac69=\\frac8{12}=\\frac23\\).'},
+ {t:'Area & perimeter of triangles',r:'\\(A=\\tfrac12bh\\); perimeter is the sum of the three sides. On the coordinate plane, count the base and height along grid lines.',q:'A triangle has base 10 cm and height 6 cm. Find its area.',a:'\\(A=\\tfrac12(10)(6)=30\\text{ cm}^2\\).'},
+ {t:'Composite right-angle polygons',r:'Split the shape into rectangles, find each area (or use the “complete the rectangle and subtract” method), then add.',q:'An L-shape is a \\(6\\times4\\) rectangle with a \\(2\\times2\\) square cut from one corner. Area?',a:'\\(24-4=20\\) square units.'},
+ {t:'Congruent triangles',r:'Congruent triangles have the same size and shape. Corresponding vertices are named in the same order, so corresponding sides and angles are equal.',q:'If \\(\\triangle ABC\\cong\\triangle DEF\\) and \\(\\angle A=50^\\circ\\), what is \\(\\angle D\\)?',a:'\\(\\angle D\\) corresponds to \\(\\angle A\\), so \\(\\angle D=50^\\circ\\).'},
+ {t:'Angle relationships',r:'Triangle sum \\(180^\\circ\\); supplementary angles sum to \\(180^\\circ\\); complementary to \\(90^\\circ\\); central angles of a circle total \\(360^\\circ\\).',q:'Two angles are supplementary. One measures \\(115^\\circ\\). Find the other. What is the complement of \\(35^\\circ\\)?',a:'Supplement: \\(180-115=65^\\circ\\). Complement: \\(90-35=55^\\circ\\).'},
+ {t:'Probability, sample spaces & tree diagrams',r:'Probability \\(=\\frac{\\text{favorable}}{\\text{total}}\\). A tree diagram lists every outcome of combined events; multiply counts along branches for totals.',q:'A bag has 3 red and 5 blue marbles. What is P(red)?',a:'\\(\\frac{3}{3+5}=\\frac38\\).'},
+ {t:'Mean, median, mode, range & box-and-whisker',r:'Mean = sum ÷ count. Median = middle value. Mode = most frequent. Range = max − min. A box-and-whisker plot shows min, first quartile, median, third quartile, max.',q:'Find the mean, median, and range of 4, 7, 7, 10, 12.',a:'Mean \\(=40\\div5=8\\); median \\(=7\\); mode \\(=7\\); range \\(=12-4=8\\). On the plot, the box would run from about 7 to 11 with a line at 7.'},
+ {t:'Reading bar & circle graphs',r:'Bar graphs compare amounts; circle graphs show parts of a whole (percents sum to \\(100\\%\\)). Pick a circle graph for percents of a total, a bar graph for comparing categories.',q:'A circle graph shows 25% of 200 students chose art. How many students is that?',a:'\\(0.25\\times200=50\\) students.'},
+ {t:'Function tables',r:'A function pairs each input \\(x\\) with exactly one output \\(y\\). Apply the rule to each input in the table.',q:'For \\(y=3x-1\\), find \\(y\\) when \\(x=4\\).',a:'\\(y=3(4)-1=11\\).'},
+ {t:'Prime factorization, GCF & reducing',r:'Write each number as a product of primes. The GCF is the product of the shared prime factors. Divide numerator and denominator by the GCF to reduce.',q:'Use prime factorization to reduce \\(\\frac{36}{48}\\).',a:'\\(36=2^2\\cdot3^2\\), \\(48=2^4\\cdot3\\). GCF \\(=2^2\\cdot3=12\\). \\(\\frac{36}{48}=\\frac34\\).'},
+ {t:'Rounding & ordering repeating decimals',r:'\\(0.\\overline3=0.333\\ldots\\) and \\(0.\\overline6=0.666\\ldots\\). To compare, line up digits place by place; to round, look at the next digit.',q:'Order from least to greatest: \\(0.\\overline3,\\ 0.35,\\ 0.3\\).',a:'\\(0.3<0.\\overline3\\,(0.333\\ldots)<0.35\\).'},
+ {t:'Square roots & exponent simplification',r:'\\(\\sqrt{49}=7\\) because \\(7^2=49\\). Simplify powers with the Lesson 47 rules before evaluating.',q:'Simplify \\(\\sqrt{81}+2^3\\).',a:'\\(9+8=17\\).'},
+ {t:'Evaluating by substitution',r:'Replace each variable with its value, then follow the order of operations. Volume of a box: \\(V=LWH\\).',q:'Evaluate \\(LWH\\) for \\(L=5, W=3, H=2\\), and \\(a(b-c)\\) for \\(a=4, b=9, c=5\\).',a:'\\(V=5\\cdot3\\cdot2=30\\). \\(a(b-c)=4(9-5)=4\\cdot4=16\\).'},
+ {t:'Properties of operations',r:'Distributive: \\(a(b+c)=ab+ac\\). Commutative: order can change for \\(+\\) and \\(\\times\\). Identity: \\(n+0=n\\) and \\(n\\times1=n\\).',q:'Use the Distributive Property: \\(6(4+3)=?\\)',a:'\\(6\\cdot4+6\\cdot3=24+18=42\\) — same as \\(6\\times7\\).'},
+ {t:'Percent of a number & sales tax',r:'“Of” means multiply: change the percent to a decimal first. Total cost with tax = price + (tax rate × price).',q:'Find 15% of 80. A \\(\\$40\\) item has 5% sales tax — what is the total?',a:'\\(0.15\\times80=12\\). Tax \\(=0.05\\times40=\\$2\\), so the total is \\(\\$42\\).'},
+ {t:'Fraction, mixed-number & decimal operations',r:'Add/subtract fractions with a common denominator; multiply straight across; divide by multiplying by the reciprocal. Line up decimal points for decimal addition and subtraction.',q:'Compute \\(2\\tfrac12+1\\tfrac34\\) and \\(3.6\\times0.5\\).',a:'\\(2\\tfrac12+1\\tfrac34=4\\tfrac14\\). \\(3.6\\times0.5=1.8\\).'},
+ {t:'Coordinate-plane area by counting',r:'Count whole square units inside the figure; pair up half units (triangles) to make whole units, then add.',q:'A right triangle on grid paper covers 6 whole squares and 4 half squares. What is its area?',a:'\\(6+4\\times\\tfrac12=6+2=8\\) square units.'}
+];
+var cumGrid=document.getElementById('cum-grid');
+cumCards.forEach(function(c,i){
+  var d=document.createElement('div');d.className='card';
+  d.innerHTML='<h3>'+c.t+'</h3><p>'+c.r+'</p><div class="example"><b class="lbl">Try it</b><p>'+c.q+'</p></div><button type="button" class="secondary" data-cum="'+i+'">Show solution</button><div class="hidden-sol" id="cum-sol-'+i+'"><p>'+c.a+'</p></div>';
+  cumGrid.appendChild(d);
+});
+cumGrid.addEventListener('click',function(e){
+  var b=e.target.closest('[data-cum]');if(!b)return;
+  var el=document.getElementById('cum-sol-'+b.getAttribute('data-cum'));
+  var open=el.classList.toggle('show');
+  b.textContent=open?'Hide solution':'Show solution';
+  if(open&&window.MathJax){MathJax.typesetPromise([el]);}
+});
+</script>
+
+<script>
+/* ---- Section 5: Simulated Test 9 ---- */
+var quizData=[
+ {lesson:'Lesson 46 · Rates',type:'sa',q:'A car drove 416 miles in 8 hours. What was its average speed?',
+  hint:'Average speed = distance ÷ time. Divide miles by hours.',
+  accept:['52','52mph','52milesperhour'],unit:'mph',
+  sol:'\\(r=\\dfrac{d}{t}=\\dfrac{416\\text{ mi}}{8\\text{ hr}}=\\mathbf{52\\ mph}\\).'},
+ {lesson:'Lesson 46 · Rates',type:'sa',q:'What is the unit price of a 24-ounce box of cereal priced at $3.84?',
+  hint:'Unit price = total price ÷ number of ounces: $3.84 ÷ 24.',
+  accept:['0.16','16','0.16perounce','16perounce','0.16/oz','16/oz'],unit:'dollars (or cents) per ounce',
+  sol:'\\(\\$3.84\\div24=\\mathbf{\\$0.16\\text{ per ounce}}\\) — that is 16¢ per ounce.'},
+ {lesson:'Lesson 46 · Rates',type:'mc',q:'You drive 180 miles at 60 mph, starting at 9:00 a.m. What time do you arrive?',
+  hint:'First find the time: 180 ÷ 60 = 3 hours. Then add 3 hours to 9:00 a.m.',
+  options:['11:00 a.m.','12:00 p.m. (noon)','1:00 p.m.','3:00 p.m.'],correct:1,
+  sol:'\\(t=\\dfrac{d}{r}=\\dfrac{180}{60}=3\\) hours. \\(9{:}00\\text{ a.m.}+3\\text{ hr}=\\mathbf{12{:}00\\text{ p.m. (noon)}}\\).'},
+ {lesson:'Lesson 46 · Rates',type:'sa',q:'A hybrid car averages 45 miles per gallon. How far can it travel on 8 gallons?',
+  hint:'Distance = rate × amount. Multiply 45 mpg by 8 gallons.',
+  accept:['360','360miles','360mi'],unit:'miles',
+  sol:'\\(45\\ \\dfrac{\\text{mi}}{\\text{gal}}\\times8\\text{ gal}=\\mathbf{360\\ miles}\\). The gallon units cancel.'},
+ {lesson:'Lesson 47 · Exponents',type:'sa',q:'Find \\(n\\): &nbsp; \\(10^8\\div10^2=10^n\\)',
+  hint:'For division with the same base, subtract the exponents.',
+  accept:['6'],unit:'',
+  sol:'\\(10^8\\div10^2=10^{8-2}=10^6\\), so \\(\\mathbf{n=6}\\).'},
+ {lesson:'Lesson 47 · Exponents',type:'sa',q:'Simplify: \\(12.5\\div10^3\\)',
+  hint:'Dividing by \\(10^3\\) shifts the decimal point 3 places to the left.',
+  accept:['0.0125'],unit:'',
+  sol:'Move the decimal left 3 places: \\(12.5\\to1.25\\to0.125\\to\\mathbf{0.0125}\\).'},
+ {lesson:'Lesson 47 · Powers of 10',type:'sa',q:'Write 134.8 million in standard form.',
+  hint:'Million is \\(10^6\\), so 134.8 million = 134.8 × 1,000,000. Shift the decimal 6 places right.',
+  accept:['134800000'],unit:'',
+  sol:'\\(134.8\\times10^6=\\mathbf{134{,}800{,}000}\\).'},
+ {lesson:'Lesson 48 · F–D–P',type:'two',q:'Complete the equivalents for \\(\\dfrac23\\): give the decimal and the percent.',
+  hint:'Divide 2 by 3 to get a repeating decimal, then multiply by 100% for the percent.',
+  labels:['Decimal','Percent'],
+  acceptA:['0.666','0.67','0.6repeating','0.6666'],acceptB:['662/3','66.6','66.7','662/3%'],
+  sol:'\\(\\dfrac23=0.\\overline6\\) and \\(\\dfrac23\\times100\\%=\\mathbf{66\\tfrac23\\%}\\).'},
+ {lesson:'Lesson 48 · F–D–P',type:'sa',q:'Write \\(\\dfrac56\\) as a percent.',
+  hint:'Multiply by 100%: \\(\\frac56\\times100\\%=\\frac{500}{6}\\%\\). Now simplify the fraction.',
+  accept:['831/3','83.3','83.33','831/3%'],unit:'%',
+  sol:'\\(\\dfrac56\\times100\\%=\\dfrac{500}{6}\\%=\\mathbf{83\\tfrac13\\%}\\).'},
+ {lesson:'Lesson 48 · Circle graphs',type:'sa',q:'In a family’s circle graph of monthly spending, insurance is 10% and $3,200 is spent on insurance. Taxes are 20%. How much is spent on taxes?',
+  hint:'Taxes (20%) are twice insurance (10%), so the tax amount is twice $3,200.',
+  accept:['6400','6400dollars'],unit:'dollars',
+  sol:'\\(20\\%\\) is double \\(10\\%\\), so taxes \\(=2\\times\\$3{,}200=\\mathbf{\\$6{,}400}\\). (Total spending is $32,000, and \\(0.20\\times32{,}000=6{,}400\\).)'},
+ {lesson:'Lesson 49 · Mixed measures',type:'sa',q:'Add: 3 days 8 hr 15 min + 2 days 15 hr 45 min',
+  hint:'Add each column. 60 min makes 1 hr, and 24 hr makes 1 day — regroup twice.',
+  accept:['6','6days','6day'],unit:'',
+  sol:'Minutes: \\(15+45=60\\text{ min}=1\\text{ hr}\\). Hours: \\(8+15+1=24\\text{ hr}=1\\text{ day}\\). Days: \\(3+2+1=\\mathbf{6\\ days}\\).'},
+ {lesson:'Lesson 49 · Mixed measures',type:'sa',q:'Subtract: 4 yd 1 ft 3 in. − 2 yd 1 ft 9 in.',
+  hint:'Inches first: 3 < 9, so borrow 1 ft (= 12 in.). Then the feet column needs a borrow of 1 yd (= 3 ft).',
+  accept:['1yd2ft6in','1yd2ft6in.'],unit:'',
+  sol:'Borrow for inches: \\(4\\text{ yd }0\\text{ ft }15\\text{ in.}\\) Borrow for feet (\\(1\\text{ yd}=3\\text{ ft}\\)): \\(3\\text{ yd }3\\text{ ft }15\\text{ in.}\\) Subtract: \\(15-9=6\\text{ in.}\\), \\(3-1=2\\text{ ft}\\), \\(3-2=1\\text{ yd}\\). <b>Answer: 1 yd 2 ft 6 in.</b> Check in inches: \\(159-93=66\\text{ in.}=1\\text{ yd }2\\text{ ft }6\\text{ in.}\\) ✓'},
+ {lesson:'Lesson 49 · Mixed measures',type:'mc',q:'Change 70 inches to feet and inches.',
+  hint:'Divide by 12: how many whole feet, and what is the remainder?',
+  options:['5 ft 8 in.','5 ft 10 in.','6 ft 2 in.','7 ft 0 in.'],correct:1,
+  sol:'\\(70\\div12=5\\) remainder \\(10\\), so \\(70\\text{ in.}=\\mathbf{5\\text{ ft }10\\text{ in.}}\\)'},
+ {lesson:'Lesson 50 · Unit multipliers',type:'sa',q:'Use a unit multiplier to convert 160 mm to centimeters (10 mm = 1 cm).',
+  hint:'Multiply by \\(\\frac{1\\text{ cm}}{10\\text{ mm}}\\) so the mm units cancel.',
+  accept:['16','16cm','16centimeters'],unit:'cm',
+  sol:'\\(160\\ \\cancel{\\text{mm}}\\times\\dfrac{1\\text{ cm}}{10\\ \\cancel{\\text{mm}}}=\\mathbf{16\\ cm}\\).'},
+ {lesson:'Lesson 50 · Unit multipliers',type:'sa',q:'Convert 60 beats per minute to beats per hour.',
+  hint:'Multiply by the unit multiplier \\(\\frac{60\\text{ min}}{1\\text{ hr}}\\).',
+  accept:['3600','3600beatsperhour','3600beats/hr'],unit:'beats per hour',
+  sol:'\\(\\dfrac{60\\text{ beats}}{1\\ \\cancel{\\text{min}}}\\times\\dfrac{60\\ \\cancel{\\text{min}}}{1\\text{ hr}}=\\mathbf{3600\\text{ beats per hour}}\\).'},
+ {lesson:'Lesson 50 · Unit multipliers',type:'mc',q:'Which is greater, 20 inches or 50 centimeters? Use 1 in. = 2.54 cm.',
+  hint:'Convert: 20 × 2.54 = ? cm. Compare that with 50 cm.',
+  options:['50 centimeters','20 inches','They are equal'],correct:1,
+  sol:'\\(20\\text{ in.}\\times2.54\\ \\dfrac{\\text{cm}}{\\text{in.}}=50.8\\text{ cm}\\), and \\(50.8>50\\), so <b>20 inches</b> is greater.'},
+ {lesson:'Cumulative · Proportions',type:'sa',q:'Solve the proportion: \\(\\dfrac{20}{x}=\\dfrac{15}{12}\\)',
+  hint:'Cross-multiply: 15 · x = 20 · 12. Then divide.',
+  accept:['16'],unit:'',
+  sol:'\\(15x=20\\times12=240\\), so \\(x=240\\div15=\\mathbf{16}\\).'},
+ {lesson:'Cumulative · Coordinate area',type:'fig',q:'A triangle has vertices \\((-1,-1)\\), \\((5,-1)\\), and \\((5,-4)\\). What is its area?',
+  hint:'The horizontal side from (−1, −1) to (5, −1) has length 6. The vertical side has length 3. Area = ½bh.',
+  accept:['9','9squareunits','9units2','9squnits'],unit:'square units',
+  sol:'Base \\(=5-(-1)=6\\); height \\(=|-1-(-4)|=3\\). \\(A=\\tfrac12(6)(3)=\\mathbf{9\\text{ square units}}\\).',
+  svg:'<svg viewBox="0 0 300 190" role="img" aria-label="Right triangle on a coordinate grid with vertices at negative 1 negative 1, 5 negative 1, and 5 negative 4"><polyline points="30,20 270,20" fill="none" stroke="currentColor" stroke-width="1" opacity="0.25"/><polyline points="30,55 270,55" fill="none" stroke="currentColor" stroke-width="1" opacity="0.25"/><polyline points="30,90 270,90" fill="none" stroke="currentColor" stroke-width="1" opacity="0.25"/><polyline points="30,125 270,125" fill="none" stroke="currentColor" stroke-width="1" opacity="0.25"/><polyline points="30,160 270,160" fill="none" stroke="currentColor" stroke-width="1" opacity="0.25"/><polyline points="62,15 62,165" fill="none" stroke="currentColor" stroke-width="1" opacity="0.25"/><polyline points="102,15 102,165" fill="none" stroke="currentColor" stroke-width="1" opacity="0.25"/><polyline points="142,15 142,165" fill="none" stroke="currentColor" stroke-width="1" opacity="0.25"/><polyline points="182,15 182,165" fill="none" stroke="currentColor" stroke-width="1" opacity="0.25"/><polyline points="222,15 222,165" fill="none" stroke="currentColor" stroke-width="1" opacity="0.25"/><polyline points="62,125 262,125 262,20 62,125" fill="rgba(37,99,235,0.18)" stroke="#2563eb" stroke-width="2.5"/><circle cx="62" cy="125" r="4" fill="#2563eb"/><circle cx="262" cy="125" r="4" fill="#2563eb"/><circle cx="262" cy="20" r="4" fill="#2563eb"/><text x="40" y="145" font-size="12" fill="currentColor">(−1, −1)</text><text x="215" y="145" font-size="12" fill="currentColor">(5, −1)</text><text x="222" y="14" font-size="12" fill="currentColor">(5, −4)</text></svg>'},
+ {lesson:'Cumulative · Probability',type:'mc',q:'In a class survey of number of siblings — 0 siblings: 3 students; 1: 9 students; 2: 5 students; 3: 2 students; 4 or more: 1 student — what is the probability that a randomly selected student has <b>more than one</b> sibling?',
+  hint:'Favorable outcomes = students with 2, 3, or 4+ siblings = 5 + 2 + 1. Total students = 20.',
+  options:['\\(\\dfrac{9}{20}\\)','\\(\\dfrac25\\)','\\(\\dfrac{3}{20}\\)','\\(\\dfrac12\\)'],correct:1,
+  sol:'Favorable \\(=5+2+1=8\\); total \\(=3+9+5+2+1=20\\). Probability \\(=\\dfrac{8}{20}=\\mathbf{\\dfrac25}\\).'},
+ {lesson:'Cumulative · Prime factorization',type:'sa',q:'Use prime factorization to reduce \\(\\dfrac{1008}{1323}\\). Write your answer as a fraction like 3/4.',
+  hint:'Factor both numbers into primes first. Look for the shared factors to cancel.',
+  accept:['16/21'],unit:'',
+  sol:'\\(1008=2^4\\cdot3^2\\cdot7\\) and \\(1323=3^3\\cdot7^2\\). Cancel the shared \\(3^2\\cdot7=63\\): \\(\\dfrac{1008\\div63}{1323\\div63}=\\mathbf{\\dfrac{16}{21}}\\).'}
+];
+function qnorm(s){
+  return (s||'').toLowerCase().replace(/[$,%¢\s]/g,'').replace(/,/g,'')
+    .replace(/inches/g,'in').replace(/inch/g,'in').replace(/feet/g,'ft').replace(/foot/g,'ft')
+    .replace(/yards/g,'yd').replace(/yard/g,'yd').replace(/centimeters/g,'cm')
+    .replace(/repeating/g,'6').replace(/0\.6666/g,'0.666').replace(/0\.67/g,'0.666')
+    .replace(/squareunits/g,'').replace(/squnits/g,'').replace(/units\^?2/g,'')
+    .replace(/milesperhour/g,'mph').replace(/miles/g,'').replace(/\.+$/,'').trim();
+}
+var quizEl=document.getElementById('quiz');
+quizData.forEach(function(q,i){
+  var card=document.createElement('div');card.className='qcard';card.id='qcard-'+i;
+  var body='';
+  if(q.svg){body+='<figure>'+q.svg+'</figure>';}
+  if(q.type==='mc'){
+    body+=q.options.map(function(o,oi){return '<label class="radio-row"><input type="radio" name="qq'+i+'" value="'+oi+'"><span>'+o+'</span></label>';}).join('');
+  }else if(q.type==='two'){
+    body+='<label>'+q.labels[0]+' <input type="text" id="qa-'+i+'" autocomplete="off" aria-label="Question '+(i+1)+' '+q.labels[0]+'"></label><label style="margin-top:8px">'+q.labels[1]+' <input type="text" id="qb-'+i+'" autocomplete="off" aria-label="Question '+(i+1)+' '+q.labels[1]+'"></label>';
+  }else{
+    body+='<label>Your answer'+(q.unit?' ('+q.unit+')':'')+' <input type="text" id="qa-'+i+'" autocomplete="off" aria-label="Question '+(i+1)+' answer"></label>';
+  }
+  card.innerHTML='<div class="qhead"><span class="qnum">Q'+(i+1)+'.</span><span class="tag">'+q.lesson+'</span></div><p>'+q.q+'</p>'+body+
+   '<div class="btnrow"><button type="button" class="secondary" data-hint="'+i+'">Hint</button></div>'+
+   '<div class="hintbox" id="hint-'+i+'"><b>Hint:</b> '+q.hint+'</div>'+
+   '<div class="qsol hidden-sol" id="qsol-'+i+'"><p><b>Solution:</b> '+q.sol+'</p><p class="feedback" id="qfb-'+i+'"></p></div>';
+  quizEl.appendChild(card);
+});
+quizEl.addEventListener('click',function(e){
+  var b=e.target.closest('[data-hint]');if(!b)return;
+  var el=document.getElementById('hint-'+b.getAttribute('data-hint'));
+  el.classList.toggle('show');
+  if(window.MathJax){MathJax.typesetPromise([el]);}
+});
+document.querySelectorAll('.grade-btn').forEach(function(btn){btn.addEventListener('click',function(){
+  var right=0,missed={};
+  quizData.forEach(function(q,i){
+    var ok=false;
+    if(q.type==='mc'){
+      var sel=document.querySelector('input[name="qq'+i+'"]:checked');
+      ok=sel&&+sel.value===q.correct;
+    }else if(q.type==='two'){
+      ok=q.acceptA.map(qnorm).indexOf(qnorm(document.getElementById('qa-'+i).value))>-1 &&
+         q.acceptB.map(qnorm).indexOf(qnorm(document.getElementById('qb-'+i).value))>-1;
+    }else{
+      ok=q.accept.map(qnorm).indexOf(qnorm(document.getElementById('qa-'+i).value))>-1;
+    }
+    var card=document.getElementById('qcard-'+i);
+    card.classList.remove('graded-correct','graded-wrong');
+    card.classList.add(ok?'graded-correct':'graded-wrong');
+    document.getElementById('qsol-'+i).classList.add('show');
+    var fb=document.getElementById('qfb-'+i);
+    fb.textContent=ok?'✓ Correct':'✗ Not yet — study the solution above, then try the Reset for another attempt.';
+    fb.className='feedback '+(ok?'good':'bad');
+    if(ok)right++;else missed[q.lesson]=true;
+  });
+  var pct=Math.round(right/quizData.length*100);
+  var box=document.getElementById('scorebox');box.classList.add('show');
+  document.getElementById('score-title').textContent='Your score: '+right+' / '+quizData.length+' = '+pct+'%';
+  document.getElementById('score-detail').textContent=pct>=90?'Excellent — you are ready for Test 9.':pct>=70?'Good work. Review the solutions for the questions you missed, then re-take the test.':'Keep going — re-study the lessons listed below, redo the drills in Section 3, then try again.';
+  var weak=Object.keys(missed);
+  document.getElementById('score-weak').innerHTML=weak.length?('<b>Review these topics:</b> '+weak.join(' · ')+'. Worked examples for each are in Section 2, and refreshers in Section 4.'):'<b>No weak spots:</b> every lesson area is correct.';
+  document.getElementById('grade-feedback').textContent='Graded. Full solutions are now shown under every question.';
+  box.scrollIntoView({behavior:'smooth',block:'center'});
+  if(window.MathJax){MathJax.typesetPromise();}
+});});
+document.querySelectorAll('.reset-btn').forEach(function(btn){btn.addEventListener('click',function(){
+  quizData.forEach(function(q,i){
+    document.getElementById('qcard-'+i).classList.remove('graded-correct','graded-wrong');
+    document.getElementById('qsol-'+i).classList.remove('show');
+    document.getElementById('hint-'+i).classList.remove('show');
+    var a=document.getElementById('qa-'+i);if(a)a.value='';
+    var b=document.getElementById('qb-'+i);if(b)b.value='';
+    document.querySelectorAll('input[name="qq'+i+'"]').forEach(function(r){r.checked=false;});
+  });
+  document.getElementById('scorebox').classList.remove('show');
+  document.getElementById('grade-feedback').textContent='Test reset. Good luck on this attempt!';
+  document.getElementById('test').scrollIntoView({behavior:'smooth'});
+});});
+window.addEventListener('load',function(){if(window.MathJax&&MathJax.startup&&MathJax.startup.promise){MathJax.startup.promise.then(function(){MathJax.typesetPromise();});}});
+</script>
+</body>
+</html>
