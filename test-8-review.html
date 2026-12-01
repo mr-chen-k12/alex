@@ -1,0 +1,2019 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Test 8 Review — Saxon Math Course 2</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.5rem; }
+      * { box-sizing: border-box; }
+
+      :root {
+        --bg: #edf1f4;
+        --card: #ffffff;
+        --card2: #f6f8f9;
+        --ink: #1b2a38;
+        --ink-soft: #44586a;
+        --line: #cfd9df;
+        --teal: #0d5c57;
+        --teal-soft: #e2f0ee;
+        --blue: #1f5fa6;
+        --blue-soft: #e4eef8;
+        --green: #20713f;
+        --green-soft: #e4f2e7;
+        --amber: #9a6206;
+        --amber-soft: #fbf0d7;
+        --red: #a92c22;
+        --red-soft: #fbe9e6;
+        --plum: #6d3b8a;
+        --plum-soft: #f1e8f7;
+        --ok: #1e7d46;
+        --ok-bg: #e2f3e7;
+        --no: #b3352c;
+        --no-bg: #fbe7e3;
+        --shadow: 0 1px 3px rgba(20, 40, 60, .12);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f151b;
+          --card: #1a232e;
+          --card2: #212d3a;
+          --ink: #e9eff5;
+          --ink-soft: #a9bccb;
+          --line: #37485a;
+          --teal: #5ccabb;
+          --teal-soft: #173330;
+          --blue: #7db1e8;
+          --blue-soft: #1a2c42;
+          --green: #7cc793;
+          --green-soft: #1a2f22;
+          --amber: #f0bc66;
+          --amber-soft: #3a2d12;
+          --red: #f0927f;
+          --red-soft: #3d1f1a;
+          --plum: #cba6e8;
+          --plum-soft: #2d2138;
+          --ok: #7fd79e;
+          --ok-bg: #173325;
+          --no: #ff9d8f;
+          --no-bg: #3d201b;
+          --shadow: 0 1px 3px rgba(0,0,0,.5);
+        }
+      }
+
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.55;
+        font-size: 16.5px;
+      }
+      .wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px 64px; }
+      .math { font-family: Georgia, "Times New Roman", serif; font-size: 1.06em; white-space: nowrap; }
+      .formula.math { white-space: normal; }
+      p .math, li .math, .expl .math { white-space: normal; }
+      .ol { text-decoration: overline; text-decoration-thickness: 1.5px; }
+      sup { font-size: .72em; }
+
+      /* stacked fractions */
+      .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 .12em; line-height: 1.15; font-size: .92em; }
+      .frac .n { padding: 0 .3em .06em; border-bottom: 1.6px solid currentColor; }
+      .frac .d { padding: .06em .3em 0; }
+      .mixed { display: inline-flex; align-items: center; gap: .15em; vertical-align: middle; }
+
+      /* sticky nav */
+      nav.topnav {
+        position: sticky; top: 0; z-index: 50;
+        background: var(--card);
+        border-bottom: 2px solid var(--teal);
+        box-shadow: var(--shadow);
+      }
+      nav.topnav .navin {
+        max-width: 1000px; margin: 0 auto; padding: 6px 12px;
+        display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center;
+      }
+      nav.topnav a {
+        color: var(--ink); text-decoration: none; font-weight: 600; font-size: .92rem;
+        padding: 9px 10px; border-radius: 8px; min-height: 36px; display: inline-flex; align-items: center;
+      }
+      nav.topnav a:hover, nav.topnav a:focus-visible { background: var(--teal-soft); color: var(--teal); }
+
+      header.intro { padding: 30px 0 6px; }
+      header.intro h1 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1.7rem, 4.5vw, 2.5rem); line-height: 1.15; margin: 0 0 8px;
+      }
+      header.intro p { color: var(--ink-soft); margin: 0; max-width: 65ch; }
+      .lessonchips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+      .chip {
+        font-size: .85rem; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+        border: 1.5px solid currentColor; text-decoration: none;
+      }
+
+      section { margin-top: 44px; scroll-margin-top: 76px; }
+      h2.sec {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(1.4rem, 3.4vw, 1.9rem); margin: 0 0 6px;
+        padding-bottom: 8px; border-bottom: 3px solid var(--teal);
+      }
+      .secsub { color: var(--ink-soft); margin: 0 0 18px; }
+
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+        padding: 18px 20px; box-shadow: var(--shadow);
+      }
+      .card h3 { margin: 0 0 10px; font-size: 1.08rem; }
+      .card ul { margin: 6px 0; padding-left: 20px; }
+      .card li { margin: 5px 0; }
+      .tag {
+        display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .06em;
+        text-transform: uppercase; padding: 3px 9px; border-radius: 999px; margin-bottom: 10px;
+      }
+      .tag.t41 { background: var(--teal-soft); color: var(--teal); }
+      .tag.t42 { background: var(--blue-soft); color: var(--blue); }
+      .tag.t43 { background: var(--green-soft); color: var(--green); }
+      .tag.t44 { background: var(--amber-soft); color: var(--amber); }
+      .tag.t45 { background: var(--plum-soft); color: var(--plum); }
+      .tag.tcum { background: var(--card2); color: var(--ink-soft); border: 1px solid var(--line); }
+
+      .formula {
+        background: var(--card2); border: 1px solid var(--line); border-radius: 10px;
+        padding: 10px 14px; margin: 8px 0; font-size: 1.05rem; text-align: center;
+      }
+
+      /* lesson guide blocks */
+      .lesson {
+        background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+        padding: 22px 22px 8px; box-shadow: var(--shadow); margin-bottom: 22px;
+        scroll-margin-top: 76px;
+      }
+      .lesson h3.ltitle {
+        font-family: Georgia, "Times New Roman", serif; font-size: 1.45rem; margin: 0 0 4px;
+      }
+      .lesson .lsub { color: var(--ink-soft); margin: 0 0 14px; }
+      .lesson h4 { margin: 20px 0 8px; font-size: 1.02rem; }
+      .lesson ul, .lesson ol { padding-left: 22px; margin: 6px 0 12px; }
+      .lesson li { margin: 5px 0; }
+
+      .example {
+        border: 1px solid var(--line); border-left: 5px solid var(--teal);
+        background: var(--card2); border-radius: 10px; padding: 12px 16px; margin: 12px 0;
+      }
+      .example .exhead { font-weight: 800; font-size: .82rem; letter-spacing: .05em; text-transform: uppercase; color: var(--teal); margin-bottom: 6px; }
+      .example p { margin: 5px 0; }
+      .steps { list-style: none; padding-left: 0 !important; }
+      .steps li { padding: 5px 0 5px 14px; border-left: 2px dotted var(--line); margin: 0 !important; }
+      .why { color: var(--ink-soft); font-style: italic; font-size: .94em; }
+
+      .callout { border-radius: 12px; padding: 14px 18px; margin: 16px 0; border: 1.5px solid; }
+      .callout .chead { font-weight: 800; margin-bottom: 4px; }
+      .callout ul { margin: 4px 0 2px; }
+      .callout.warn { background: var(--red-soft); border-color: var(--red); }
+      .callout.warn .chead { color: var(--red); }
+      .callout.tip { background: var(--amber-soft); border-color: var(--amber); }
+      .callout.tip .chead { color: var(--amber); }
+      .callout.key { background: var(--teal-soft); border-color: var(--teal); }
+      .callout.key .chead { color: var(--teal); }
+
+      details.peek { background: var(--card); border: 1.5px dashed var(--amber); border-radius: 14px; padding: 6px 20px 14px; margin-bottom: 22px; }
+      details.peek summary { cursor: pointer; font-weight: 800; font-size: 1.1rem; padding: 12px 0; min-height: 44px; }
+      details.peek summary:hover { color: var(--amber); }
+
+      /* practice problems */
+      .prob {
+        background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+        padding: 16px 20px; box-shadow: var(--shadow); margin-bottom: 16px;
+      }
+      .prob .pnum {
+        display: inline-block; font-weight: 800; font-size: .8rem; color: var(--card);
+        background: var(--teal); border-radius: 7px; padding: 2px 9px; margin-right: 8px; vertical-align: 2px;
+      }
+      .prob .q { font-size: 1.03rem; }
+      .prob .q p { margin: 4px 0 10px; display: inline; }
+      .ansrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+      .ansrow label.flabel { font-weight: 600; font-size: .95rem; }
+      input.ans {
+        font: inherit; font-size: 1rem; padding: 8px 12px; width: 170px; max-width: 100%;
+        border: 2px solid var(--line); border-radius: 9px; background: var(--card); color: var(--ink);
+      }
+      input.ans:focus { outline: none; border-color: var(--teal); }
+      input.ans.good { border-color: var(--ok); background: var(--ok-bg); }
+      input.ans.bad { border-color: var(--no); background: var(--no-bg); }
+      .btn {
+        font: inherit; font-weight: 700; cursor: pointer; border-radius: 9px;
+        padding: 9px 18px; border: 2px solid var(--teal); background: var(--teal); color: #fff;
+        min-height: 44px;
+      }
+      .btn:hover { filter: brightness(1.1); }
+      .btn.ghost { background: transparent; color: var(--teal); }
+      @media (prefers-color-scheme: dark) { .btn { color: #0c1216; } .btn.ghost { color: var(--teal); } }
+      .btn.small { padding: 7px 14px; min-height: 40px; font-size: .93rem; }
+      .fb { font-weight: 700; margin-top: 10px; min-height: 1.4em; display: none; }
+      .fb.show { display: block; }
+      .fb.ok { color: var(--ok); }
+      .fb.no { color: var(--no); }
+      .sol {
+        display: none; margin-top: 12px; border-top: 1.5px dashed var(--line); padding-top: 12px;
+      }
+      .sol.open { display: block; }
+      .sol .shead { font-weight: 800; color: var(--teal); margin-bottom: 6px; }
+      .sol ol, .sol ul { margin: 4px 0; padding-left: 22px; }
+      .sol li { margin: 4px 0; }
+      .finalans { font-weight: 800; }
+
+      .opts { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+      label.opt {
+        display: flex; align-items: center; gap: 10px; cursor: pointer;
+        border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 14px; min-height: 44px;
+        background: var(--card);
+      }
+      label.opt:hover { border-color: var(--teal); }
+      label.opt input { width: 20px; height: 20px; accent-color: var(--teal); flex: none; }
+      .prob.right { border-color: var(--ok); }
+      .prob.wrong { border-color: var(--no); }
+
+      .progressline { font-weight: 700; color: var(--ink-soft); margin: 0 0 16px; }
+      .progressline b { color: var(--teal); }
+
+      /* mini test */
+      .tq {
+        background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+        padding: 16px 20px; box-shadow: var(--shadow); margin-bottom: 14px;
+      }
+      .tq .qtext { font-weight: 600; }
+      .tq .qlesson { font-size: .78rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); }
+      .tq.right { border-color: var(--ok); border-width: 2px; }
+      .tq.wrong { border-color: var(--no); border-width: 2px; }
+      .tq .expl { display: none; margin-top: 12px; background: var(--card2); border-radius: 9px; padding: 10px 14px; }
+      .tq.graded .expl { display: block; }
+      .tq .verdict { display: none; font-weight: 800; margin-top: 10px; }
+      .tq.graded .verdict { display: block; }
+      .tq.right .verdict { color: var(--ok); }
+      .tq.wrong .verdict { color: var(--no); }
+      .scorebanner {
+        display: none; border-radius: 14px; padding: 18px 22px; margin-bottom: 20px;
+        background: var(--teal-soft); border: 2px solid var(--teal); font-size: 1.15rem;
+      }
+      .scorebanner.show { display: block; }
+      .scorebanner .big { font-family: Georgia, serif; font-size: 2rem; font-weight: 700; }
+      .testbtns { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 8px; }
+
+      figure.fig { margin: 12px 0; text-align: center; }
+      figure.fig svg { max-width: 100%; height: auto; }
+      figure.fig figcaption { color: var(--ink-soft); font-size: .9rem; margin-top: 4px; }
+
+      footer.foot { margin-top: 48px; color: var(--ink-soft); font-size: .92rem; text-align: center; }
+
+      @media print {
+        nav.topnav, .no-print, .btn, .fb, .testbtns, .scorebanner, details.peek summary { display: none !important; }
+        body { background: #fff; color: #000; font-size: 12.5pt; }
+        .wrap { max-width: none; padding: 0; }
+        .card, .lesson, .prob, .tq { box-shadow: none; border: 1px solid #999; break-inside: avoid; background: #fff; }
+        .sol { display: none !important; }
+        .tq .expl, .tq .verdict { display: none !important; }
+        input.ans { border: none; border-bottom: 1.5px solid #000; border-radius: 0; background: #fff !important; }
+        label.opt { border: none; padding: 2px 8px; min-height: 0; }
+        section { margin-top: 26px; }
+        a { color: #000; text-decoration: none; }
+        .tag, .prob .pnum { color: #000 !important; background: none !important; border: 1px solid #666; }
+        h2.sec { border-bottom: 2px solid #000; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="topnav no-print">
+      <div class="navin">
+        <a href="#cheat">Cheat Sheet</a>
+        <a href="#l41">L41</a>
+        <a href="#l42">L42</a>
+        <a href="#l43">L43</a>
+        <a href="#l44">L44</a>
+        <a href="#l45">L45</a>
+        <a href="#practice">Practice</a>
+        <a href="#cumulative">Cumulative</a>
+        <a href="#minitest">Readiness Check</a>
+      </div>
+    </nav>
+
+    <div class="wrap">
+      <header class="intro">
+        <h1>Saxon Math Course 2 — Test 8 Review</h1>
+        <p>Lessons 41–45 plus cumulative review. Work through the cheat sheet, study each lesson's worked examples, then try the practice problems — type an answer and press <b>Check</b>, or open the step-by-step solution when you're stuck. Finish with the 30-question Readiness Check. Tip: use your browser's Print command for a clean paper copy of the questions.</p>
+        <div class="lessonchips">
+          <a class="chip" style="color:var(--teal)" href="#l41">41 · Formulas &amp; Distributive Property</a>
+          <a class="chip" style="color:var(--blue)" href="#l42">42 · Repeating Decimals</a>
+          <a class="chip" style="color:var(--green)" href="#l43">43 · Decimals, Fractions &amp; Percents</a>
+          <a class="chip" style="color:var(--amber)" href="#l44">44 · Division Answers</a>
+          <a class="chip" style="color:var(--plum)" href="#l45">45 · Dividing by a Decimal</a>
+        </div>
+      </header>
+
+      <!-- ============ CHEAT SHEET ============ -->
+      <section id="cheat">
+        <h2 class="sec">Quick-Reference Cheat Sheet</h2>
+        <p class="secsub">Every formula, rule, and vocabulary word you need for Test 8 — all on one screen.</p>
+        <div class="grid">
+          <div class="card">
+            <span class="tag t41">Lesson 41 · Formulas</span>
+            <div class="formula math">Area of rectangle: A = lw</div>
+            <div class="formula math">Perimeter: p = 2(l + w) = 2l + 2w</div>
+            <div class="formula math">Area of parallelogram: A = bh</div>
+            <div class="formula math">Circumference: C = 2πr &nbsp;(π ≈ 3.14)</div>
+            <ul>
+              <li>Area answers use <b>square units</b> (ft², cm², in²) because you multiply two lengths.</li>
+              <li>Perimeter answers use plain units (ft, cm, in).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="tag t41">Lesson 41 · Properties</span>
+            <div class="formula math">Distributive: a(b + c) = ab + ac</div>
+            <div class="formula math">Distributive: a(b − c) = ab − ac</div>
+            <ul>
+              <li><b>Commutative:</b> <span class="math">a + b = b + a</span> — order can swap.</li>
+              <li><b>Associative:</b> <span class="math">(a + b) + c = a + (b + c)</span> and <span class="math">a(bc) = (ab)c</span> — grouping can move.</li>
+              <li>Use these names to <b>justify each step</b> when you simplify.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="tag t42">Lesson 42 · Repeating Decimals</span>
+            <ul>
+              <li><b>Terminating decimal:</b> division ends with remainder 0.</li>
+              <li><b>Repeating decimal:</b> one or more digits repeat forever.</li>
+              <li><b>Repetend:</b> the repeating digit(s). Draw the bar over the repetend <b>where it first appears</b> — never over a whole-number digit: <span class="math">454.5454… = 454.<span class="ol">54</span></span>.</li>
+              <li><b>To round:</b> drop the bar, write the repeating digits past the place you need, then round.</li>
+              <li><b>To compare:</b> expand both decimals to the same number of places.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="tag t43">Lesson 43 · Conversions</span>
+            <ul>
+              <li><b>Decimal → fraction:</b> digits after the point go on top; the last digit's place value (10, 100, 1000…) goes on the bottom. Then reduce.</li>
+              <li><b>Fraction → decimal:</b> divide the numerator by the denominator. Every fraction becomes a terminating or repeating decimal.</li>
+              <li><b>Percent → decimal:</b> percent means "per hundred" — shift the decimal point <b>2 places left</b> and drop the % sign.</li>
+            </ul>
+            <div class="formula math">25% = 0.25 &nbsp;·&nbsp; 125% = 1.25 &nbsp;·&nbsp; 2.5% = 0.025</div>
+          </div>
+          <div class="card">
+            <span class="tag t44">Lesson 44 · Division Answers</span>
+            <ul>
+              <li>A quotient can be written <b>three ways</b>: with a <b>remainder</b>, as a <b>reduced mixed number</b> (remainder ÷ divisor), or as a <b>decimal</b>.</li>
+              <li>In word problems, decide from the story: <b>round up</b> (another van/page is needed), <b>round down</b> (only full groups count), or <b>report the remainder</b> (what's left over).</li>
+            </ul>
+            <div class="formula math">54 ÷ 4 = 13 R 2 = 13<span class="frac"><span class="n">1</span><span class="d">2</span></span> = 13.5</div>
+          </div>
+          <div class="card">
+            <span class="tag t45">Lesson 45 · Dividing by a Decimal</span>
+            <ul>
+              <li>Shift the <b>divisor's</b> decimal point right until it is a whole number.</li>
+              <li>Shift the <b>dividend's</b> point the <b>same number of places</b> right. Annex zeros if needed.</li>
+              <li>Divide, and place the quotient's decimal point directly above the new point.</li>
+            </ul>
+            <div class="formula math">3.35 ÷ 0.05 → 335 ÷ 5 = 67</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ LESSON GUIDES ============ -->
+      <section id="lessons">
+        <h2 class="sec">Lesson-by-Lesson Concept Guides</h2>
+        <p class="secsub">The key ideas from each lesson, with fully worked examples.</p>
+
+        <!-- LESSON 41 -->
+        <article class="lesson" id="l41">
+          <span class="tag t41">Lesson 41</span>
+          <h3 class="ltitle">Using Formulas &amp; the Distributive Property</h3>
+          <p class="lsub">Substitute numbers into formulas, and use the Distributive Property — naming the property that justifies each step.</p>
+
+          <h4>Key formulas</h4>
+          <ul>
+            <li><span class="math">A = lw</span> — area of a rectangle. Length × width gives <b>square units</b>.</li>
+            <li><span class="math">p = 2(l + w)</span> or <span class="math">p = 2l + 2w</span> — perimeter of a rectangle.</li>
+            <li><span class="math">A = bh</span> — area of a parallelogram (and of a rectangle, since base × height).</li>
+            <li><span class="math">C = 2πr</span> — circumference of a circle, using π ≈ 3.14.</li>
+          </ul>
+
+          <div class="example">
+            <div class="exhead">Worked Example 1 · Area formula</div>
+            <p>Find A in <span class="math">A = lw</span> when <span class="math">l = 8 ft</span> and <span class="math">w = 4 ft</span>.</p>
+            <p><span class="math">A = (8 ft)(4 ft) = <b>32 ft²</b></span> — the units multiply too, so the answer is in square feet.</p>
+          </div>
+          <div class="example">
+            <div class="exhead">Worked Example 2 · Perimeter, two ways</div>
+            <p>Find the perimeter of a 30 in. × 20 in. rectangle.</p>
+            <p><span class="math">p = 2(l + w) = 2(30 + 20) = 2(50) = <b>100 in.</b></span></p>
+            <p><span class="math">p = 2l + 2w = 2(30) + 2(20) = 60 + 40 = <b>100 in.</b></span> ✓ Same answer both ways.</p>
+          </div>
+          <div class="example">
+            <div class="exhead">Worked Example 3 · Two ways to simplify 6(20 + 5)</div>
+            <p><b>Way 1 — add first:</b> <span class="math">6(20 + 5) = 6(25) = 150</span></p>
+            <p><b>Way 2 — distribute:</b> <span class="math">6(20 + 5) = (6 · 20) + (6 · 5) = 120 + 30 = 150</span></p>
+          </div>
+          <div class="example">
+            <div class="exhead">Worked Example 4 · Simplify and justify each step</div>
+            <p>Simplify <span class="math">2(3 + n) + 4</span>:</p>
+            <ul class="steps">
+              <li><span class="math">2(3 + n) + 4 = 6 + 2n + 4</span> <span class="why">— Distributive Property</span></li>
+              <li><span class="math">= 2n + 6 + 4</span> <span class="why">— Commutative Property (swap 6 and 2n)</span></li>
+              <li><span class="math">= 2n + (6 + 4)</span> <span class="why">— Associative Property (regroup)</span></li>
+              <li><span class="math">= <b>2n + 10</b></span> <span class="why">— add 6 + 4</span></li>
+            </ul>
+          </div>
+
+          <div class="callout warn">
+            <div class="chead">Common Mistakes to Watch Out For</div>
+            <ul>
+              <li>Writing an area answer without square units — area is always measured in squares (ft², cm²).</li>
+              <li>Distributing to only the first term: <span class="math">2(3 + n)</span> is <span class="math">6 + 2n</span>, not just <span class="math">6 + n</span>. The outside number multiplies <b>every</b> term inside.</li>
+              <li>Mixing up the properties: swapping order = Commutative; moving parentheses = Associative.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- LESSON 42 -->
+        <article class="lesson" id="l42">
+          <span class="tag t42">Lesson 42</span>
+          <h3 class="ltitle">Repeating Decimals</h3>
+          <p class="lsub">Bar notation, rounding repeating decimals, and comparing them.</p>
+
+          <h4>Vocabulary &amp; rules</h4>
+          <ul>
+            <li><b>Terminating decimal</b> — the division ends with a remainder of 0, like 0.625.</li>
+            <li><b>Repeating decimal</b> — one or more digits repeat indefinitely.</li>
+            <li><b>Repetend</b> — the repeating digit(s) to the right of the decimal point. The bar goes over the repetend where it <b>first appears</b>, and never over a whole-number digit.</li>
+            <li><b>Rounding:</b> remove the bar, write the repeating digits out past the place you are rounding to, then round as usual.</li>
+            <li><b>Comparing:</b> expand each decimal to the same number of places first: <span class="math">0.3 = 0.30</span> but <span class="math">0.<span class="ol">3</span> = 0.33…</span>, so <span class="math">0.3 &lt; 0.<span class="ol">3</span></span>.</li>
+          </ul>
+
+          <div class="example">
+            <div class="exhead">Worked Example 1 · Bar notation</div>
+            <p><span class="math">0.08333… = 0.08<span class="ol">3</span></span> &nbsp;·&nbsp; <span class="math">5.142857142857… = 5.<span class="ol">142857</span></span> &nbsp;·&nbsp; <span class="math">454.5454… = 454.<span class="ol">54</span></span></p>
+            <p>Notice: only the digits that repeat get the bar — the 0.08 in the first one does not repeat, so it stays outside the bar.</p>
+          </div>
+          <div class="example">
+            <div class="exhead">Worked Example 2 · Round to 5 decimal places</div>
+            <p><span class="math">5.31<span class="ol">6</span> = 5.316666… ≈ <b>5.31667</b></span> (the 6th decimal digit is 6, so round up).</p>
+            <p><span class="math">25.<span class="ol">405</span> = 25.405405… ≈ <b>25.40541</b></span> (write the repetend out: 25.40540<b>5</b>…, the next digit 5 rounds the 0 up to 1).</p>
+          </div>
+          <div class="example">
+            <div class="exhead">Worked Example 3 · Order from least to greatest</div>
+            <p>Order <span class="math">0.6, 0.65, 0.<span class="ol">6</span></span>: expand each — <span class="math">0.60 &lt; 0.65 &lt; 0.66…</span></p>
+            <p>So the order is <span class="math"><b>0.6, 0.65, 0.<span class="ol">6</span></b></span>.</p>
+          </div>
+          <div class="example">
+            <div class="exhead">Worked Example 4 · Divide 1.5 ÷ 11</div>
+            <p>Long division gives <span class="math">1.5 ÷ 11 = 0.1363636… = 0.1<span class="ol">36</span></span>.</p>
+            <p>Rounded to the nearest hundredth: <span class="math">0.136… ≈ <b>0.14</b></span>.</p>
+          </div>
+
+          <div class="callout warn">
+            <div class="chead">Common Mistakes to Watch Out For</div>
+            <ul>
+              <li>Putting the bar over digits that don't repeat, or over a whole-number digit. In <span class="math">454.<span class="ol">54</span></span> the bar covers only "54".</li>
+              <li>Starting the bar too early: <span class="math">0.81666… = 0.81<span class="ol">6</span></span>, not <span class="math">0.8<span class="ol">16</span></span> — 16 doesn't repeat; only the 6 does.</li>
+              <li>Rounding a repeating decimal without writing out extra digits first.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- LESSON 43 -->
+        <article class="lesson" id="l43">
+          <span class="tag t43">Lesson 43</span>
+          <h3 class="ltitle">Converting Decimals, Fractions, and Percents</h3>
+          <p class="lsub">Move freely among the three forms — Test 8 mixes them in the same problem.</p>
+
+          <h4>Key rules</h4>
+          <ul>
+            <li><b>Decimal → fraction:</b> the digits after the decimal point become the numerator; the place value of the last digit (10, 100, 1000…) becomes the denominator; reduce to lowest terms.</li>
+            <li><b>Fraction → decimal:</b> divide the numerator by the denominator (add a decimal point and zeros). For a mixed number, keep the whole number and convert just the fraction part.</li>
+            <li><b>Percent → decimal:</b> percent means "per hundred," so shift the decimal point 2 places to the left and drop the % sign.</li>
+          </ul>
+
+          <div class="example">
+            <div class="exhead">Worked Example 1 · Decimals to fractions</div>
+            <p><span class="math">0.125 = <span class="frac"><span class="n">125</span><span class="d">1000</span></span> = <span class="frac"><span class="n">1</span><span class="d">8</span></span></span> &nbsp;·&nbsp; <span class="math">11.45 = 11<span class="frac"><span class="n">45</span><span class="d">100</span></span> = 11<span class="frac"><span class="n">9</span><span class="d">20</span></span></span></p>
+          </div>
+          <div class="example">
+            <div class="exhead">Worked Example 2 · Fractions to decimals</div>
+            <p><span class="math"><span class="frac"><span class="n">23</span><span class="d">100</span></span> = 0.23</span> &nbsp;·&nbsp; <span class="math"><span class="frac"><span class="n">7</span><span class="d">4</span></span> = 1.75</span> &nbsp;·&nbsp; <span class="math">3<span class="frac"><span class="n">4</span><span class="d">5</span></span> = 3.8</span> &nbsp;·&nbsp; <span class="math"><span class="frac"><span class="n">2</span><span class="d">3</span></span> = 0.<span class="ol">6</span></span></p>
+          </div>
+          <div class="example">
+            <div class="exhead">Worked Example 3 · Compare a fraction and a decimal</div>
+            <p>Compare <span class="math"><span class="frac"><span class="n">3</span><span class="d">10</span></span></span> and <span class="math">0.<span class="ol">3</span></span>: &nbsp;<span class="math"><span class="frac"><span class="n">3</span><span class="d">10</span></span> = 0.30</span> and <span class="math">0.<span class="ol">3</span> = 0.33…</span>, so <span class="math"><span class="frac"><span class="n">3</span><span class="d">10</span></span> &lt; 0.<span class="ol">3</span></span>.</p>
+          </div>
+          <div class="example">
+            <div class="exhead">Worked Example 4 · Percents to decimals</div>
+            <p><span class="math">25% = 0.25</span> &nbsp;·&nbsp; <span class="math">125% = 1.25</span> &nbsp;·&nbsp; <span class="math">2.5% = 0.025</span> &nbsp;·&nbsp; <span class="math">7<span class="frac"><span class="n">1</span><span class="d">2</span></span>% = 7.5% = 0.075</span> &nbsp;·&nbsp; <span class="math">300% = 3</span></p>
+          </div>
+
+          <div class="callout warn">
+            <div class="chead">Common Mistakes to Watch Out For</div>
+            <ul>
+              <li>Shifting the decimal point the wrong way for percents: percent → decimal moves the point <b>left</b> (25% = 0.25, not 2500).</li>
+              <li>Forgetting to reduce: <span class="math">0.125</span> is <span class="math"><span class="frac"><span class="n">1</span><span class="d">8</span></span></span>, not <span class="math"><span class="frac"><span class="n">125</span><span class="d">1000</span></span></span>, as a final answer.</li>
+              <li>Treating <span class="math">7<span class="frac"><span class="n">1</span><span class="d">2</span></span>%</span> as 0.75 — first write it as 7.5%, then shift: 0.075.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- LESSON 44 -->
+        <article class="lesson" id="l44">
+          <span class="tag t44">Lesson 44</span>
+          <h3 class="ltitle">Division Answers</h3>
+          <p class="lsub">One division problem, three correct ways to write the answer — and knowing which one a word problem wants.</p>
+
+          <h4>Key rules</h4>
+          <ul>
+            <li><b>Remainder form:</b> quotient R remainder.</li>
+            <li><b>Mixed-number form:</b> the remainder becomes the numerator over the divisor; reduce.</li>
+            <li><b>Decimal form:</b> annex a decimal point and zeros to the dividend and keep dividing.</li>
+            <li><b>Word problems:</b> the story decides — sometimes you round up, sometimes down, sometimes the remainder <i>is</i> the answer.</li>
+          </ul>
+
+          <div class="example">
+            <div class="exhead">Worked Example 1 · 54 ÷ 4, three ways</div>
+            <p><span class="math">54 ÷ 4 = <b>13 R 2</b></span> &nbsp;·&nbsp; <span class="math">= <b>13<span class="frac"><span class="n">1</span><span class="d">2</span></span></b></span> (remainder 2 over divisor 4, reduced) &nbsp;·&nbsp; <span class="math">= <b>13.5</b></span></p>
+          </div>
+          <div class="example">
+            <div class="exhead">Worked Example 2 · Decimal quotient, rounded</div>
+            <p><span class="math">37.4 ÷ 9 = 4.1555… ≈ <b>4.156</b></span> rounded to the nearest thousandth (the next digit is 5, so the last 5 rounds up to 6).</p>
+          </div>
+          <div class="example">
+            <div class="exhead">Worked Example 3 · The vans problem</div>
+            <p>27 students are going on a field trip. Each van holds 6 students. <span class="math">27 ÷ 6 = 4 R 3</span>.</p>
+            <ul>
+              <li><b>Full vans:</b> 4 <span class="why">(round down — the 5th van isn't full)</span></li>
+              <li><b>Vans needed:</b> 5 <span class="why">(round up — the leftover 3 students still need a ride)</span></li>
+              <li><b>Students in the non-full van:</b> 3 <span class="why">(the remainder itself)</span></li>
+            </ul>
+          </div>
+
+          <div class="callout warn">
+            <div class="chead">Common Mistakes to Watch Out For</div>
+            <ul>
+              <li>Always rounding up (or always down). Ask: "Does a partial group still count?" Vans and pages — yes. Full groups only — no.</li>
+              <li>Writing the mixed number with the wrong denominator: the remainder goes over the <b>divisor</b>, then reduce.</li>
+              <li>Stopping a money division at the tenths place — prices round to the nearest <b>cent</b> (hundredths).</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- LESSON 45 -->
+        <article class="lesson" id="l45">
+          <span class="tag t45">Lesson 45</span>
+          <h3 class="ltitle">Dividing by a Decimal Number</h3>
+          <p class="lsub">Turn the divisor into a whole number first — then it's a division problem you already know.</p>
+
+          <div class="callout key">
+            <div class="chead">The Rule</div>
+            <p style="margin:4px 0">Shift the divisor's decimal point right until it is a whole number. Shift the dividend's decimal point the <b>same number of places</b> right (this multiplies both numbers by 10, 100, 1000…, which doesn't change the quotient). Annex zeros if the dividend runs out of digits, then divide and line the quotient's decimal point up with the new point.</p>
+          </div>
+
+          <div class="example">
+            <div class="exhead">Worked Example 1 · 3.35 ÷ 0.05</div>
+            <p>Shift both points 2 places: <span class="math">3.35 ÷ 0.05 → 335 ÷ 5 = <b>67</b></span>.</p>
+          </div>
+          <div class="example">
+            <div class="exhead">Worked Example 2 · 0.144 ÷ 0.8</div>
+            <p>Shift both points 1 place: <span class="math">0.144 ÷ 0.8 → 1.44 ÷ 8 = <b>0.18</b></span>.</p>
+          </div>
+          <div class="example">
+            <div class="exhead">Worked Example 3 · Solve 0.07x = 5.6</div>
+            <p>Divide both sides by 0.07: <span class="math">x = 5.6 ÷ 0.07 → 560 ÷ 7 = <b>80</b></span>.</p>
+          </div>
+          <div class="example">
+            <div class="exhead">Worked Example 4 · 21 ÷ 0.5</div>
+            <p>Shift both points 1 place (annex a zero to 21): <span class="math">21 ÷ 0.5 → 210 ÷ 5 = <b>42</b></span>.</p>
+          </div>
+          <div class="example">
+            <div class="exhead">Worked Example 5 · 1.54 ÷ 0.8 — annexing zeros</div>
+            <p>Shift both points 1 place: <span class="math">1.54 ÷ 0.8 → 15.4 ÷ 8</span>. Keep annexing zeros to the dividend: <span class="math">15.400 ÷ 8 = <b>1.925</b></span>.</p>
+          </div>
+          <div class="example">
+            <div class="exhead">Worked Example 6 · Buying erasers</div>
+            <p>How many $0.35 erasers can be bought with $7.00? <span class="math">7.00 ÷ 0.35 → 700 ÷ 35 = <b>20 erasers</b></span>.</p>
+          </div>
+
+          <div class="callout warn">
+            <div class="chead">Common Mistakes to Watch Out For</div>
+            <ul>
+              <li>Shifting only the divisor's point, or shifting the two points by different amounts. Both numbers move together, the same number of places.</li>
+              <li>Forgetting to annex zeros when the dividend runs out of digits (<span class="math">21 ÷ 0.5 → 210 ÷ 5</span>).</li>
+              <li>Expecting the answer to always be smaller — dividing by a number less than 1 makes the quotient <b>bigger</b> than the dividend.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- LESSON 46 PEEK -->
+        <details class="peek" id="l46">
+          <summary>Sneak Peek: Lesson 46 — Rates (coming next)</summary>
+          <p>A <b>rate</b> is a ratio that compares two different measures, like distance and time or money and time.</p>
+          <div class="formula math">65 miles in 1 hour → <span class="frac"><span class="n">65 miles</span><span class="d">1 hour</span></span> &nbsp;&nbsp;·&nbsp;&nbsp; $12 in 1 hour → <span class="frac"><span class="n">$12</span><span class="d">1 hour</span></span></div>
+          <p>When the second measure is 1, it's called a <b>unit rate</b> — the same "price for 1 pound" idea you used in Lesson 44. Rates and unit rates are how proportions get used in real life, so the proportion skills in the Cumulative Review below are worth extra practice.</p>
+        </details>
+      </section>
+
+      <!-- ============ PRACTICE ============ -->
+      <section id="practice">
+        <h2 class="sec">Interactive Practice Problems</h2>
+        <p class="secsub">Type your answer, then press <b>Check</b>. For fractions you can type forms like <span class="math">3/8</span> or <span class="math">1 5/7</span>. Stuck? Open the step-by-step solution — try first, peek second.</p>
+        <p class="progressline no-print">Practice progress: <b><span id="progCount">0</span> of <span id="progTotal">0</span></b> problems answered correctly.</p>
+
+        <h3 style="margin:26px 0 12px"><span class="tag t41">Lesson 41</span> Formulas &amp; Distributive Property</h3>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">41.1</span><p>Evaluate <span class="math">A = bh</span> when <span class="math">b = 15 in.</span> and <span class="math">h = 8 in.</span></p></div>
+          <div class="ansrow">
+            <label class="flabel" for="a411">A =</label>
+            <input class="ans" id="a411" data-ans="120" inputmode="decimal" autocomplete="off">
+            <span>in²</span>
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>Substitute: <span class="math">A = (15)(8)</span>.</li>
+              <li>Multiply: <span class="math">15 × 8 = 120</span>.</li>
+            </ol>
+            <p class="finalans">Answer: 120 in² (square units — it's an area).</p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">41.2</span><p>Evaluate <span class="math">2πr</span> when <span class="math">π = 3.14</span> and <span class="math">r = 10</span>.</p></div>
+          <div class="ansrow">
+            <label class="flabel" for="a412">2πr =</label>
+            <input class="ans" id="a412" data-ans="62.8" inputmode="decimal" autocomplete="off">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>Substitute: <span class="math">2(3.14)(10)</span>.</li>
+              <li>Multiply left to right: <span class="math">2 × 3.14 = 6.28</span>, then <span class="math">6.28 × 10 = 62.8</span>.</li>
+            </ol>
+            <p class="finalans">Answer: 62.8</p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">41.3</span><p>Simplify <span class="math">6(20 − 5)</span> two ways. What is the final value both ways?</p></div>
+          <div class="ansrow">
+            <label class="flabel" for="a413">Value =</label>
+            <input class="ans" id="a413" data-ans="90" inputmode="decimal" autocomplete="off">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution — both ways</div>
+            <ol>
+              <li><b>Way 1 — subtract first:</b> <span class="math">6(20 − 5) = 6(15) = 90</span>.</li>
+              <li><b>Way 2 — distribute:</b> <span class="math">6(20 − 5) = (6 · 20) − (6 · 5) = 120 − 30 = 90</span>.</li>
+            </ol>
+            <p class="finalans">Answer: 90</p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">41.4</span><p>Simplify <span class="math">2(n + 5)</span>. (Type your answer like <span class="math">2n + 10</span>.)</p></div>
+          <div class="ansrow">
+            <label class="flabel" for="a414">Answer:</label>
+            <input class="ans" id="a414" data-ans="2n+10" data-type="text" autocomplete="off">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>Distribute the 2 to both terms: <span class="math">2(n + 5) = 2 · n + 2 · 5</span>.</li>
+              <li>Multiply: <span class="math">2n + 10</span>. The terms can't combine — one has n, one doesn't.</li>
+            </ol>
+            <p class="finalans">Answer: 2n + 10 (Distributive Property)</p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">41.5</span><p>Simplify <span class="math"><span class="frac"><span class="n">5</span><span class="d">6</span></span>(<span class="frac"><span class="n">6</span><span class="d">5</span></span> + <span class="frac"><span class="n">6</span><span class="d">7</span></span>)</span> using the Distributive Property. (Type a mixed number like <span class="math">1 5/7</span>.)</p></div>
+          <div class="ansrow">
+            <label class="flabel" for="a415">Answer:</label>
+            <input class="ans" id="a415" data-ans="1 5/7" inputmode="text" autocomplete="off">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>Distribute: <span class="math"><span class="frac"><span class="n">5</span><span class="d">6</span></span> · <span class="frac"><span class="n">6</span><span class="d">5</span></span> + <span class="frac"><span class="n">5</span><span class="d">6</span></span> · <span class="frac"><span class="n">6</span><span class="d">7</span></span></span>.</li>
+              <li>First product: the 5s and 6s cancel → <span class="math">1</span>.</li>
+              <li>Second product: <span class="math"><span class="frac"><span class="n">30</span><span class="d">42</span></span> = <span class="frac"><span class="n">5</span><span class="d">7</span></span></span>.</li>
+              <li>Add: <span class="math">1 + <span class="frac"><span class="n">5</span><span class="d">7</span></span> = 1<span class="frac"><span class="n">5</span><span class="d">7</span></span></span>.</li>
+            </ol>
+            <p class="finalans">Answer: 1 5/7</p>
+          </div>
+        </div>
+
+        <h3 style="margin:30px 0 12px"><span class="tag t42">Lesson 42</span> Repeating Decimals</h3>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">42.1</span><p>Write <span class="math">2.72727…</span> with bar notation.</p></div>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="mc421" data-correct="1"><span class="math">2.<span class="ol">72</span></span></label>
+            <label class="opt"><input type="radio" name="mc421"><span class="math">2.7<span class="ol">2</span></span></label>
+            <label class="opt"><input type="radio" name="mc421"><span class="math">2.<span class="ol">7</span></span></label>
+            <label class="opt"><input type="radio" name="mc421"><span class="math"><span class="ol">2.72</span></span></label>
+          </div>
+          <div class="ansrow">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>Look at the digits after the point: 72, 72, 72… — the pair "72" repeats.</li>
+              <li>The bar goes over both digits, starting where the pattern first appears: <span class="math">2.<span class="ol">72</span></span>.</li>
+            </ol>
+            <p class="finalans">Answer: 2.<span class="ol">72</span></p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">42.2</span><p>Write <span class="math">0.816666…</span> with bar notation.</p></div>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="mc422"><span class="math">0.8<span class="ol">16</span></span></label>
+            <label class="opt"><input type="radio" name="mc422" data-correct="1"><span class="math">0.81<span class="ol">6</span></span></label>
+            <label class="opt"><input type="radio" name="mc422"><span class="math">0.<span class="ol">816</span></span></label>
+            <label class="opt"><input type="radio" name="mc422"><span class="math">0.816<span class="ol">6</span></span></label>
+          </div>
+          <div class="ansrow">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>The digits are 8, 1, then 6, 6, 6… — only the 6 repeats.</li>
+              <li>The bar goes over just the 6, at its first appearance: <span class="math">0.81<span class="ol">6</span></span>. ("16" does not repeat, so it can't be under the bar.)</li>
+            </ol>
+            <p class="finalans">Answer: 0.81<span class="ol">6</span></p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">42.3</span><p>Round <span class="math">0.<span class="ol">6</span></span> to the thousandths place.</p></div>
+          <div class="ansrow">
+            <label class="flabel" for="a423">Rounded:</label>
+            <input class="ans" id="a423" data-ans="0.667" inputmode="decimal" autocomplete="off">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>Write out the repetend: <span class="math">0.<span class="ol">6</span> = 0.6666…</span></li>
+              <li>The thousandths digit is the third 6; the digit after it is also 6 (5 or more), so round up: <span class="math">0.667</span>.</li>
+            </ol>
+            <p class="finalans">Answer: 0.667</p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">42.4</span><p>Round <span class="math">5.3<span class="ol">81</span></span> to the thousandths place.</p></div>
+          <div class="ansrow">
+            <label class="flabel" for="a424">Rounded:</label>
+            <input class="ans" id="a424" data-ans="5.382" inputmode="decimal" autocomplete="off">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>Write out the repetend: <span class="math">5.3<span class="ol">81</span> = 5.3818181…</span></li>
+              <li>Thousandths digit is 1; the next digit is 8, so round the 1 up to 2: <span class="math">5.382</span>.</li>
+            </ol>
+            <p class="finalans">Answer: 5.382</p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">42.5</span><p>Order from least to greatest: <span class="math">1.<span class="ol">3</span>, &nbsp;1.35, &nbsp;1.3</span></p></div>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="mc425"><span class="math">1.<span class="ol">3</span>, 1.3, 1.35</span></label>
+            <label class="opt"><input type="radio" name="mc425" data-correct="1"><span class="math">1.3, 1.<span class="ol">3</span>, 1.35</span></label>
+            <label class="opt"><input type="radio" name="mc425"><span class="math">1.3, 1.35, 1.<span class="ol">3</span></span></label>
+          </div>
+          <div class="ansrow">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>Expand to the same places: <span class="math">1.3 = 1.30</span>, <span class="math">1.<span class="ol">3</span> = 1.33…</span>, <span class="math">1.35 = 1.35</span>.</li>
+              <li>Compare: <span class="math">1.30 &lt; 1.33… &lt; 1.35</span>.</li>
+            </ol>
+            <p class="finalans">Answer: 1.3, 1.<span class="ol">3</span>, 1.35</p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">42.6</span><p>Divide <span class="math">1.7 ÷ 11</span>. Choose the bar notation, then give the value rounded to 3 decimal places.</p></div>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="mc426"><span class="math">0.<span class="ol">15</span></span></label>
+            <label class="opt"><input type="radio" name="mc426" data-correct="1"><span class="math">0.1<span class="ol">54</span></span></label>
+            <label class="opt"><input type="radio" name="mc426"><span class="math">0.<span class="ol">154</span></span></label>
+            <label class="opt"><input type="radio" name="mc426"><span class="math">0.15<span class="ol">4</span></span></label>
+          </div>
+          <div class="ansrow">
+            <label class="flabel" for="a426">Rounded to 3 places:</label>
+            <input class="ans" id="a426" data-ans="0.155" inputmode="decimal" autocomplete="off">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>Long division: <span class="math">1.7 ÷ 11 = 0.1545454…</span> — after the first digit 1, the pair "54" repeats.</li>
+              <li>Bar notation: <span class="math">0.1<span class="ol">54</span></span>. (Watch out: it is <b>not</b> <span class="math">0.<span class="ol">15</span></span> — the digits after the 1 are 54, 54, 54…, not 15, 15, 15….)</li>
+              <li>Rounding 0.1545… to 3 places: the 4th digit is 5, so round up → <span class="math">0.155</span>.</li>
+            </ol>
+            <p class="finalans">Answer: 0.1<span class="ol">54</span>; rounded, 0.155</p>
+          </div>
+        </div>
+
+        <h3 style="margin:30px 0 12px"><span class="tag t43">Lesson 43</span> Converting Decimals, Fractions &amp; Percents</h3>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">43.1</span><p>Convert each decimal to a reduced fraction or mixed number. (Type like <span class="math">3/8</span> or <span class="math">5 11/20</span>.)</p></div>
+          <div class="ansrow">
+            <label class="flabel" for="a431a">0.375 =</label>
+            <input class="ans" id="a431a" data-ans="3/8" autocomplete="off">
+            <label class="flabel" for="a431b">5.55 =</label>
+            <input class="ans" id="a431b" data-ans="5 11/20" autocomplete="off">
+            <label class="flabel" for="a431c">2.375 =</label>
+            <input class="ans" id="a431c" data-ans="2 3/8" autocomplete="off">
+          </div>
+          <div class="ansrow">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li><span class="math">0.375 = <span class="frac"><span class="n">375</span><span class="d">1000</span></span></span>; divide top and bottom by 125 → <span class="math"><span class="frac"><span class="n">3</span><span class="d">8</span></span></span>.</li>
+              <li><span class="math">5.55 = 5<span class="frac"><span class="n">55</span><span class="d">100</span></span></span>; divide by 5 → <span class="math">5<span class="frac"><span class="n">11</span><span class="d">20</span></span></span>.</li>
+              <li><span class="math">2.375 = 2<span class="frac"><span class="n">375</span><span class="d">1000</span></span> = 2<span class="frac"><span class="n">3</span><span class="d">8</span></span></span></span>.</li>
+            </ol>
+            <p class="finalans">Answers: 3/8 · 5 11/20 · 2 3/8</p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">43.2</span><p>Convert each fraction to a decimal.</p></div>
+          <div class="ansrow">
+            <label class="flabel" for="a432a"><span class="math"><span class="frac"><span class="n">5</span><span class="d">8</span></span></span> =</label>
+            <input class="ans" id="a432a" data-ans="0.625" inputmode="decimal" autocomplete="off">
+            <label class="flabel" for="a432b"><span class="math">2<span class="frac"><span class="n">2</span><span class="d">5</span></span></span> =</label>
+            <input class="ans" id="a432b" data-ans="2.4" inputmode="decimal" autocomplete="off">
+          </div>
+          <div class="ansrow">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li><span class="math"><span class="frac"><span class="n">5</span><span class="d">8</span></span></span>: divide 5 ÷ 8 = 0.625 (terminating).</li>
+              <li><span class="math">2<span class="frac"><span class="n">2</span><span class="d">5</span></span></span>: keep the 2; <span class="math"><span class="frac"><span class="n">2</span><span class="d">5</span></span> = 0.4</span>, so the decimal is 2.4.</li>
+            </ol>
+            <p class="finalans">Answers: 0.625 · 2.4</p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">43.3</span><p>Convert <span class="math"><span class="frac"><span class="n">5</span><span class="d">6</span></span></span> to a decimal, using bar notation.</p></div>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="mc433"><span class="math">0.<span class="ol">83</span></span></label>
+            <label class="opt"><input type="radio" name="mc433" data-correct="1"><span class="math">0.8<span class="ol">3</span></span></label>
+            <label class="opt"><input type="radio" name="mc433"><span class="math">0.<span class="ol">8</span></span></label>
+            <label class="opt"><input type="radio" name="mc433"><span class="math">0.833</span></label>
+          </div>
+          <div class="ansrow">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>Divide 5 ÷ 6 = 0.8333… — the 8 appears once, then the 3 repeats.</li>
+              <li>Bar over the repeating 3 only: <span class="math">0.8<span class="ol">3</span></span>.</li>
+            </ol>
+            <p class="finalans">Answer: 0.8<span class="ol">3</span></p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">43.4</span><p>Convert each percent to a decimal.</p></div>
+          <div class="ansrow">
+            <label class="flabel" for="a434a">8% =</label>
+            <input class="ans" id="a434a" data-ans="0.08" inputmode="decimal" autocomplete="off">
+            <label class="flabel" for="a434b">150% =</label>
+            <input class="ans" id="a434b" data-ans="1.5" inputmode="decimal" autocomplete="off">
+            <label class="flabel" for="a434c"><span class="math">6<span class="frac"><span class="n">1</span><span class="d">2</span></span></span>% =</label>
+            <input class="ans" id="a434c" data-ans="0.065" inputmode="decimal" autocomplete="off">
+            <label class="flabel" for="a434d">250% =</label>
+            <input class="ans" id="a434d" data-ans="2.5" inputmode="decimal" autocomplete="off">
+          </div>
+          <div class="ansrow">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>Shift the point 2 places left each time: 8% → 0.08; 150% → 1.50 = 1.5; 250% → 2.5.</li>
+              <li>For <span class="math">6<span class="frac"><span class="n">1</span><span class="d">2</span></span>%</span>: first write 6.5%, then shift → 0.065.</li>
+            </ol>
+            <p class="finalans">Answers: 0.08 · 1.5 · 0.065 · 2.5</p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">43.5</span><p>Find the 8% sales tax on an $8.90 item, rounded to the nearest cent.</p></div>
+          <div class="ansrow">
+            <label class="flabel" for="a435">Tax = $</label>
+            <input class="ans" id="a435" data-ans="0.71" inputmode="decimal" autocomplete="off">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>Convert the percent: 8% = 0.08.</li>
+              <li>Multiply: <span class="math">$8.90 × 0.08 = $0.712</span>.</li>
+              <li>Round to the nearest cent (hundredths): <span class="math">$0.71</span>.</li>
+            </ol>
+            <p class="finalans">Answer: $0.71</p>
+          </div>
+        </div>
+
+        <h3 style="margin:30px 0 12px"><span class="tag t44">Lesson 44</span> Division Answers</h3>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">44.1</span><p>Divide <span class="math">55 ÷ 4</span> and write the answer all three ways.</p></div>
+          <div class="ansrow">
+            <label class="flabel" for="a441a">Remainder form:</label>
+            <input class="ans" id="a441a" data-ans="13 r 3" data-type="text" autocomplete="off">
+            <label class="flabel" for="a441b">Mixed number:</label>
+            <input class="ans" id="a441b" data-ans="13 3/4" autocomplete="off">
+            <label class="flabel" for="a441c">Decimal:</label>
+            <input class="ans" id="a441c" data-ans="13.75" inputmode="decimal" autocomplete="off">
+          </div>
+          <div class="ansrow">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li><span class="math">4 × 13 = 52</span>, and <span class="math">55 − 52 = 3</span> left over → <b>13 R 3</b>.</li>
+              <li>Mixed number: remainder 3 over divisor 4 → <span class="math">13<span class="frac"><span class="n">3</span><span class="d">4</span></span></span>.</li>
+              <li>Decimal: <span class="math"><span class="frac"><span class="n">3</span><span class="d">4</span></span> = 0.75</span>, so <b>13.75</b>.</li>
+            </ol>
+            <p class="finalans">Answers: 13 R 3 · 13 3/4 · 13.75</p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">44.2</span><p>Divide <span class="math">5.5 ÷ 3</span> and round the answer to 3 decimal places.</p></div>
+          <div class="ansrow">
+            <label class="flabel" for="a442">Answer:</label>
+            <input class="ans" id="a442" data-ans="1.833" inputmode="decimal" autocomplete="off">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li><span class="math">5.5 ÷ 3 = 1.8333…</span> (the 3 repeats).</li>
+              <li>The 4th decimal digit is 3 (less than 5), so the thousandths digit stays: <span class="math">1.833</span>.</li>
+            </ol>
+            <p class="finalans">Answer: 1.833</p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">44.3</span><p>93 students are assigned to 4 classrooms as equally as possible. How many students are in each classroom? (Type the four class sizes separated by commas, like <span class="math">20, 20, 21, 21</span>.)</p></div>
+          <div class="ansrow">
+            <label class="flabel" for="a443">Class sizes:</label>
+            <input class="ans" id="a443" data-ans="23,23,23,24" data-type="list" style="width:230px" autocomplete="off">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li><span class="math">93 ÷ 4 = 23 R 1</span>.</li>
+              <li>Every class gets 23, and the 1 leftover student joins one class, making it 24.</li>
+              <li>Check: <span class="math">23 + 23 + 23 + 24 = 93</span> ✓</li>
+            </ol>
+            <p class="finalans">Answer: 23, 23, 23, and 24 students</p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">44.4</span><p>Nita puts 6 photos on each page of an album. She has 74 photos. How many pages does she need?</p></div>
+          <div class="ansrow">
+            <label class="flabel" for="a444">Pages:</label>
+            <input class="ans" id="a444" data-ans="13" inputmode="numeric" autocomplete="off">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li><span class="math">74 ÷ 6 = 12 R 2</span>.</li>
+              <li>12 full pages hold 72 photos, but the last 2 photos still need a page — <b>round up</b>.</li>
+            </ol>
+            <p class="finalans">Answer: 13 pages</p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">44.5</span><p>Grapes cost $2 for 3 lbs. How much does 1 lb cost, rounded to the nearest cent?</p></div>
+          <div class="ansrow">
+            <label class="flabel" for="a445">Price per lb = $</label>
+            <input class="ans" id="a445" data-ans="0.67" inputmode="decimal" autocomplete="off">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>Unit price: <span class="math">$2 ÷ 3 = $0.666…</span> per pound.</li>
+              <li>Round to the nearest cent: the third decimal is 6, so round up → <span class="math">$0.67</span>.</li>
+            </ol>
+            <p class="finalans">Answer: $0.67 per pound</p>
+          </div>
+        </div>
+
+        <h3 style="margin:30px 0 12px"><span class="tag t45">Lesson 45</span> Dividing by a Decimal Number</h3>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">45.1</span><p>Divide: <span class="math">5.16 ÷ 0.6</span></p></div>
+          <div class="ansrow">
+            <label class="flabel" for="a451">Answer:</label>
+            <input class="ans" id="a451" data-ans="8.6" inputmode="decimal" autocomplete="off">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>Shift both points 1 place: <span class="math">5.16 ÷ 0.6 → 51.6 ÷ 6</span>.</li>
+              <li><span class="math">51.6 ÷ 6 = 8.6</span>.</li>
+            </ol>
+            <p class="finalans">Answer: 8.6</p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">45.2</span><p>Divide: <span class="math">0.144 ÷ 0.09</span></p></div>
+          <div class="ansrow">
+            <label class="flabel" for="a452">Answer:</label>
+            <input class="ans" id="a452" data-ans="1.6" inputmode="decimal" autocomplete="off">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>Shift both points 2 places: <span class="math">0.144 ÷ 0.09 → 14.4 ÷ 9</span>.</li>
+              <li><span class="math">14.4 ÷ 9 = 1.6</span>.</li>
+            </ol>
+            <p class="finalans">Answer: 1.6</p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">45.3</span><p>Divide: <span class="math">23.8 ÷ 0.07</span></p></div>
+          <div class="ansrow">
+            <label class="flabel" for="a453">Answer:</label>
+            <input class="ans" id="a453" data-ans="340" inputmode="decimal" autocomplete="off">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>Shift both points 2 places (annex a zero): <span class="math">23.8 ÷ 0.07 → 2380 ÷ 7</span>.</li>
+              <li><span class="math">2380 ÷ 7 = 340</span>.</li>
+            </ol>
+            <p class="finalans">Answer: 340</p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">45.4</span><p>Divide: <span class="math">24 ÷ 0.08</span></p></div>
+          <div class="ansrow">
+            <label class="flabel" for="a454">Answer:</label>
+            <input class="ans" id="a454" data-ans="300" inputmode="decimal" autocomplete="off">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>Shift both points 2 places (annex two zeros): <span class="math">24 ÷ 0.08 → 2400 ÷ 8</span>.</li>
+              <li><span class="math">2400 ÷ 8 = 300</span>.</li>
+            </ol>
+            <p class="finalans">Answer: 300</p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">45.5</span><p>Divide: <span class="math">0.096 ÷ 0.12</span></p></div>
+          <div class="ansrow">
+            <label class="flabel" for="a455">Answer:</label>
+            <input class="ans" id="a455" data-ans="0.8" inputmode="decimal" autocomplete="off">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>Shift both points 2 places: <span class="math">0.096 ÷ 0.12 → 9.6 ÷ 12</span>.</li>
+              <li><span class="math">9.6 ÷ 12 = 0.8</span>.</li>
+            </ol>
+            <p class="finalans">Answer: 0.8</p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">45.6</span><p>How many $0.75 pens can be purchased with $12.00?</p></div>
+          <div class="ansrow">
+            <label class="flabel" for="a456">Pens:</label>
+            <input class="ans" id="a456" data-ans="16" inputmode="numeric" autocomplete="off">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>Divide the money by the price: <span class="math">12.00 ÷ 0.75</span>.</li>
+              <li>Shift both points 2 places: <span class="math">1200 ÷ 75 = 16</span>.</li>
+            </ol>
+            <p class="finalans">Answer: 16 pens</p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">45.7</span><p>Solve the proportion: <span class="math"><span class="frac"><span class="n">x</span><span class="d">4</span></span> = <span class="frac"><span class="n">3</span><span class="d">0.8</span></span></span></p></div>
+          <div class="ansrow">
+            <label class="flabel" for="a457">x =</label>
+            <input class="ans" id="a457" data-ans="15" inputmode="decimal" autocomplete="off">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>From the proportion, <span class="math">0.8x = 4 · 3 = 12</span>.</li>
+              <li>Divide by the decimal: <span class="math">x = 12 ÷ 0.8 → 120 ÷ 8 = 15</span>.</li>
+            </ol>
+            <p class="finalans">Answer: x = 15</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CUMULATIVE ============ -->
+      <section id="cumulative">
+        <h2 class="sec">Cumulative Review Practice</h2>
+        <p class="secsub">High-frequency Written Practice skills from earlier lessons that keep showing up on tests.</p>
+
+        <h3 style="margin:20px 0 12px"><span class="tag tcum">Ratios &amp; Proportions</span></h3>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">C.1</span><p>Solve: <span class="math"><span class="frac"><span class="n">x</span><span class="d">2.4</span></span> = <span class="frac"><span class="n">10</span><span class="d">16</span></span></span></p></div>
+          <div class="ansrow">
+            <label class="flabel" for="ac1">x =</label>
+            <input class="ans" id="ac1" data-ans="1.5" inputmode="decimal" autocomplete="off">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>Cross-multiply: <span class="math">16x = 2.4 · 10 = 24</span>.</li>
+              <li><span class="math">x = 24 ÷ 16 = 1.5</span>.</li>
+            </ol>
+            <p class="finalans">Answer: x = 1.5</p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">C.2</span><p>Solve: <span class="math"><span class="frac"><span class="n">21</span><span class="d">24</span></span> = <span class="frac"><span class="n">w</span><span class="d">40</span></span></span></p></div>
+          <div class="ansrow">
+            <label class="flabel" for="ac2">w =</label>
+            <input class="ans" id="ac2" data-ans="35" inputmode="decimal" autocomplete="off">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>Reduce first: <span class="math"><span class="frac"><span class="n">21</span><span class="d">24</span></span> = <span class="frac"><span class="n">7</span><span class="d">8</span></span></span>. Since <span class="math">8 × 5 = 40</span>, multiply the top by 5 too.</li>
+              <li><span class="math">w = 7 × 5 = 35</span>.</li>
+            </ol>
+            <p class="finalans">Answer: w = 35</p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">C.3</span><p>Nuts make up <span class="math"><span class="frac"><span class="n">5</span><span class="d">8</span></span></span> of a raisin-and-nut mix. What is the ratio of raisins to nuts? (Type like <span class="math">3:5</span>.)</p></div>
+          <div class="ansrow">
+            <label class="flabel" for="ac3">Raisins : nuts =</label>
+            <input class="ans" id="ac3" data-ans="3:5" autocomplete="off">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>The whole mix is <span class="math"><span class="frac"><span class="n">8</span><span class="d">8</span></span></span>; nuts are <span class="math"><span class="frac"><span class="n">5</span><span class="d">8</span></span></span>, so raisins are <span class="math"><span class="frac"><span class="n">8</span><span class="d">8</span></span> − <span class="frac"><span class="n">5</span><span class="d">8</span></span> = <span class="frac"><span class="n">3</span><span class="d">8</span></span></span>.</li>
+              <li>Ratio of raisins to nuts: <span class="math">3 : 5</span>. (Order matters — raisins first.)</li>
+            </ol>
+            <p class="finalans">Answer: 3:5</p>
+          </div>
+        </div>
+
+        <h3 style="margin:30px 0 12px"><span class="tag tcum">Mixed-Number Operations</span></h3>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">C.4</span><p>Add: <span class="math">3<span class="frac"><span class="n">1</span><span class="d">3</span></span> + 1<span class="frac"><span class="n">5</span><span class="d">6</span></span> + <span class="frac"><span class="n">7</span><span class="d">12</span></span></span></p></div>
+          <div class="ansrow">
+            <label class="flabel" for="ac4">Sum:</label>
+            <input class="ans" id="ac4" data-ans="5 3/4" autocomplete="off">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>Common denominator 12: <span class="math"><span class="frac"><span class="n">1</span><span class="d">3</span></span> = <span class="frac"><span class="n">4</span><span class="d">12</span></span></span>, <span class="math"><span class="frac"><span class="n">5</span><span class="d">6</span></span> = <span class="frac"><span class="n">10</span><span class="d">12</span></span></span>.</li>
+              <li>Fractions: <span class="math"><span class="frac"><span class="n">4</span><span class="d">12</span></span> + <span class="frac"><span class="n">10</span><span class="d">12</span></span> + <span class="frac"><span class="n">7</span><span class="d">12</span></span> = <span class="frac"><span class="n">21</span><span class="d">12</span></span> = 1<span class="frac"><span class="n">9</span><span class="d">12</span></span> = 1<span class="frac"><span class="n">3</span><span class="d">4</span></span></span>.</li>
+              <li>Whole numbers: <span class="math">3 + 1 = 4</span>. Total: <span class="math">4 + 1<span class="frac"><span class="n">3</span><span class="d">4</span></span> = 5<span class="frac"><span class="n">3</span><span class="d">4</span></span></span>.</li>
+            </ol>
+            <p class="finalans">Answer: 5 3/4</p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">C.5</span><p>Subtract: <span class="math">4<span class="frac"><span class="n">1</span><span class="d">6</span></span> − (4 − 1<span class="frac"><span class="n">1</span><span class="d">4</span></span>)</span></p></div>
+          <div class="ansrow">
+            <label class="flabel" for="ac5">Difference:</label>
+            <input class="ans" id="ac5" data-ans="1 5/12" autocomplete="off">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>Parentheses first: <span class="math">4 − 1<span class="frac"><span class="n">1</span><span class="d">4</span></span> = 2<span class="frac"><span class="n">3</span><span class="d">4</span></span></span>.</li>
+              <li>Now subtract: <span class="math">4<span class="frac"><span class="n">1</span><span class="d">6</span></span> − 2<span class="frac"><span class="n">3</span><span class="d">4</span></span></span>. Common denominator 12: <span class="math">4<span class="frac"><span class="n">2</span><span class="d">12</span></span> − 2<span class="frac"><span class="n">9</span><span class="d">12</span></span></span>.</li>
+              <li>Borrow: <span class="math">3<span class="frac"><span class="n">14</span><span class="d">12</span></span> − 2<span class="frac"><span class="n">9</span><span class="d">12</span></span> = 1<span class="frac"><span class="n">5</span><span class="d">12</span></span></span>.</li>
+            </ol>
+            <p class="finalans">Answer: 1 5/12</p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">C.6</span><p>Multiply: <span class="math">3<span class="frac"><span class="n">1</span><span class="d">5</span></span> · 2<span class="frac"><span class="n">5</span><span class="d">8</span></span> · 1<span class="frac"><span class="n">3</span><span class="d">7</span></span></span></p></div>
+          <div class="ansrow">
+            <label class="flabel" for="ac6">Product:</label>
+            <input class="ans" id="ac6" data-ans="12" inputmode="decimal" autocomplete="off">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>Convert to improper fractions: <span class="math"><span class="frac"><span class="n">16</span><span class="d">5</span></span> · <span class="frac"><span class="n">21</span><span class="d">8</span></span> · <span class="frac"><span class="n">10</span><span class="d">7</span></span></span>.</li>
+              <li>Cancel before multiplying: 21 with 7 → 3 and 1; 10 with 5 → 2 and 1; 16 with 8 → 2 and 1.</li>
+              <li>What remains: <span class="math">2 · 3 · 2 = 12</span>.</li>
+            </ol>
+            <p class="finalans">Answer: 12</p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">C.7</span><p>Divide: <span class="math">6<span class="frac"><span class="n">3</span><span class="d">5</span></span> ÷ 1<span class="frac"><span class="n">1</span><span class="d">10</span></span></span></p></div>
+          <div class="ansrow">
+            <label class="flabel" for="ac7">Quotient:</label>
+            <input class="ans" id="ac7" data-ans="6" inputmode="decimal" autocomplete="off">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>Improper fractions: <span class="math"><span class="frac"><span class="n">33</span><span class="d">5</span></span> ÷ <span class="frac"><span class="n">11</span><span class="d">10</span></span></span>.</li>
+              <li>Multiply by the reciprocal: <span class="math"><span class="frac"><span class="n">33</span><span class="d">5</span></span> · <span class="frac"><span class="n">10</span><span class="d">11</span></span></span>. Cancel 33 with 11 → 3; 10 with 5 → 2.</li>
+              <li><span class="math">3 · 2 = 6</span>.</li>
+            </ol>
+            <p class="finalans">Answer: 6</p>
+          </div>
+        </div>
+
+        <h3 style="margin:30px 0 12px"><span class="tag tcum">One-Step Decimal Equations</span></h3>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">C.8</span><p>Solve each equation.</p></div>
+          <div class="ansrow">
+            <label class="flabel" for="ac8a"><span class="math">3.45 + a = 7.6</span>, a =</label>
+            <input class="ans" id="ac8a" data-ans="4.15" inputmode="decimal" autocomplete="off">
+            <label class="flabel" for="ac8b"><span class="math">3y = 0.144</span>, y =</label>
+            <input class="ans" id="ac8b" data-ans="0.048" inputmode="decimal" autocomplete="off">
+            <label class="flabel" for="ac8c"><span class="math">m + 9.6 = 14</span>, m =</label>
+            <input class="ans" id="ac8c" data-ans="4.4" inputmode="decimal" autocomplete="off">
+          </div>
+          <div class="ansrow">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li><span class="math">a = 7.6 − 3.45 = 4.15</span>.</li>
+              <li><span class="math">y = 0.144 ÷ 3 = 0.048</span>.</li>
+              <li><span class="math">m = 14 − 9.6 = 4.4</span>.</li>
+            </ol>
+            <p class="finalans">Answers: a = 4.15 · y = 0.048 · m = 4.4</p>
+          </div>
+        </div>
+
+        <h3 style="margin:30px 0 12px"><span class="tag tcum">Geometry &amp; Measurement</span></h3>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">C.9</span><p>Find the area of the triangle with vertices <span class="math">(−2, 0), (4, 0), (3, 3)</span>.</p></div>
+          <figure class="fig">
+            <svg width="300" height="190" viewBox="0 0 300 190" role="img" aria-label="Coordinate grid showing a triangle with vertices at (-2, 0), (4, 0), and (3, 3)">
+              <g stroke="var(--line)" stroke-width="1">
+                <line x1="20" y1="20" x2="20" y2="170"/><line x1="60" y1="20" x2="60" y2="170"/><line x1="100" y1="20" x2="100" y2="170"/><line x1="140" y1="20" x2="140" y2="170"/><line x1="180" y1="20" x2="180" y2="170"/><line x1="220" y1="20" x2="220" y2="170"/><line x1="260" y1="20" x2="260" y2="170"/>
+                <line x1="10" y1="40" x2="280" y2="40"/><line x1="10" y1="80" x2="280" y2="80"/><line x1="10" y1="120" x2="280" y2="120"/>
+              </g>
+              <line x1="10" y1="140" x2="285" y2="140" stroke="var(--ink-soft)" stroke-width="1.6"/>
+              <line x1="140" y1="175" x2="140" y2="15" stroke="var(--ink-soft)" stroke-width="1.6"/>
+              <polygon points="60,140 260,140 220,20" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2.5"/>
+              <g fill="var(--ink)" font-size="13" font-family="Georgia, serif">
+                <text x="42" y="160">(−2, 0)</text>
+                <text x="238" y="160">(4, 0)</text>
+                <text x="216" y="14">(3, 3)</text>
+              </g>
+              <g fill="var(--teal)"><circle cx="60" cy="140" r="4"/><circle cx="260" cy="140" r="4"/><circle cx="220" cy="20" r="4"/></g>
+            </svg>
+            <figcaption>The base lies on the x-axis from −2 to 4; the height is the vertical distance to (3, 3).</figcaption>
+          </figure>
+          <div class="ansrow">
+            <label class="flabel" for="ac9">Area:</label>
+            <input class="ans" id="ac9" data-ans="9" inputmode="decimal" autocomplete="off">
+            <span>square units</span>
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>Base: from −2 to 4 on the x-axis → <span class="math">b = 6</span>.</li>
+              <li>Height: the top vertex is 3 units above the base → <span class="math">h = 3</span>.</li>
+              <li><span class="math">A = <span class="frac"><span class="n">1</span><span class="d">2</span></span>bh = <span class="frac"><span class="n">1</span><span class="d">2</span></span>(6)(3) = 9</span>.</li>
+            </ol>
+            <p class="finalans">Answer: 9 square units</p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">C.10</span><p>Find the perimeter and area of a square with sides of 2.5 cm.</p></div>
+          <div class="ansrow">
+            <label class="flabel" for="ac10a">Perimeter:</label>
+            <input class="ans" id="ac10a" data-ans="10" inputmode="decimal" autocomplete="off">
+            <span>cm</span>
+            <label class="flabel" for="ac10b">Area:</label>
+            <input class="ans" id="ac10b" data-ans="6.25" inputmode="decimal" autocomplete="off">
+            <span>cm²</span>
+          </div>
+          <div class="ansrow">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>Perimeter: <span class="math">p = 4s = 4(2.5) = 10 cm</span>.</li>
+              <li>Area: <span class="math">A = s² = 2.5 × 2.5 = 6.25 cm²</span>.</li>
+            </ol>
+            <p class="finalans">Answers: P = 10 cm · A = 6.25 cm²</p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">C.11</span><p>A diagonal is drawn across a rectangle. At one corner, the diagonal splits the 90° corner into two angles. One angle measures 35°. What does the other angle measure?</p></div>
+          <div class="ansrow">
+            <label class="flabel" for="ac11">Other angle:</label>
+            <input class="ans" id="ac11" data-ans="55" inputmode="decimal" autocomplete="off">
+            <span>degrees</span>
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>Every corner of a rectangle is a right angle: 90°.</li>
+              <li>The two parts must add to 90°: <span class="math">90° − 35° = 55°</span>. The two angles are complementary.</li>
+            </ol>
+            <p class="finalans">Answer: 55°</p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">C.12</span><p>Convert each measurement.</p></div>
+          <div class="ansrow">
+            <label class="flabel" for="ac12a">19 ft 6 in. =</label>
+            <input class="ans" id="ac12a" data-ans="234" inputmode="decimal" autocomplete="off">
+            <span>in.</span>
+            <label class="flabel" for="ac12b">2 kg =</label>
+            <input class="ans" id="ac12b" data-ans="2000" inputmode="decimal" autocomplete="off">
+            <span>g</span>
+          </div>
+          <div class="ansrow">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li><span class="math">19 ft × 12 = 228 in.</span>, plus 6 in. → <span class="math">234 in.</span></li>
+              <li><span class="math">1 kg = 1000 g</span>, so <span class="math">2 kg = 2000 g</span>.</li>
+            </ol>
+            <p class="finalans">Answers: 234 in. · 2000 g</p>
+          </div>
+        </div>
+
+        <h3 style="margin:30px 0 12px"><span class="tag tcum">Statistics &amp; Probability</span></h3>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">C.13</span><p>Find the mean of <span class="math">{105, 112, 98, 113, 107}</span>.</p></div>
+          <div class="ansrow">
+            <label class="flabel" for="ac13">Mean:</label>
+            <input class="ans" id="ac13" data-ans="107" inputmode="decimal" autocomplete="off">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>Add: <span class="math">105 + 112 + 98 + 113 + 107 = 535</span>.</li>
+              <li>Divide by the count, 5: <span class="math">535 ÷ 5 = 107</span>.</li>
+            </ol>
+            <p class="finalans">Answer: 107</p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">C.14</span><p>Find each probability as a reduced fraction or a decimal.</p></div>
+          <div class="ansrow">
+            <label class="flabel" for="ac14a">P(red card from a 52-card deck) =</label>
+            <input class="ans" id="ac14a" data-ans="1/2" autocomplete="off">
+            <label class="flabel" for="ac14b">P(green marble from a bag of 14 red, 13 green, 25 blue) =</label>
+            <input class="ans" id="ac14b" data-ans="1/4" autocomplete="off">
+          </div>
+          <div class="ansrow">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>Red cards: 26 of 52 → <span class="math"><span class="frac"><span class="n">26</span><span class="d">52</span></span> = <span class="frac"><span class="n">1</span><span class="d">2</span></span></span> (or 0.5).</li>
+              <li>Marbles: total <span class="math">14 + 13 + 25 = 52</span>; green is 13 → <span class="math"><span class="frac"><span class="n">13</span><span class="d">52</span></span> = <span class="frac"><span class="n">1</span><span class="d">4</span></span></span> (or 0.25).</li>
+            </ol>
+            <p class="finalans">Answers: 1/2 · 1/4</p>
+          </div>
+        </div>
+
+        <div class="prob">
+          <div class="q"><span class="pnum">C.15</span><p>Choose the prime factorization of 900, then find <span class="math">√900</span>.</p></div>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="mcC15"><span class="math">2 · 3 · 5 · 30</span></label>
+            <label class="opt"><input type="radio" name="mcC15" data-correct="1"><span class="math">2² · 3² · 5²</span></label>
+            <label class="opt"><input type="radio" name="mcC15"><span class="math">2³ · 3² · 5²</span></label>
+            <label class="opt"><input type="radio" name="mcC15"><span class="math">9 · 100</span></label>
+          </div>
+          <div class="ansrow">
+            <label class="flabel" for="ac15">√900 =</label>
+            <input class="ans" id="ac15" data-ans="30" inputmode="decimal" autocomplete="off">
+            <button class="btn checkbtn" type="button">Check</button>
+            <button class="btn ghost small solbtn" type="button">Show step-by-step solution</button>
+          </div>
+          <div class="fb" aria-live="polite"></div>
+          <div class="sol">
+            <div class="shead">Step-by-step solution</div>
+            <ol>
+              <li>Factor tree: <span class="math">900 = 9 · 100 = 3² · (2² · 5²) = 2² · 3² · 5²</span>.</li>
+              <li>For the square root, take one of each pair: <span class="math">√900 = 2 · 3 · 5 = 30</span>.</li>
+            </ol>
+            <p class="finalans">Answers: 2² · 3² · 5² · √900 = 30</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ MINI TEST ============ -->
+      <section id="minitest">
+        <h2 class="sec">Test 8 Readiness Check</h2>
+        <p class="secsub">30 questions — 5 from each of Lessons 41–45, plus 5 cumulative. Answer them all, then press <b>Grade My Test</b>. Missed questions are highlighted with an explanation for every answer.</p>
+
+        <div class="scorebanner" id="scoreBanner" role="status"></div>
+
+        <div class="tq"><div class="qlesson">Lesson 41 · Q1</div><p class="qtext">Find A in A = lw when l = 9 cm and w = 6 cm.</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="t1"><span>30 cm²</span></label>
+            <label class="opt"><input type="radio" name="t1" data-correct="1"><span>54 cm²</span></label>
+            <label class="opt"><input type="radio" name="t1"><span>15 cm²</span></label>
+            <label class="opt"><input type="radio" name="t1"><span>54 cm</span></label>
+          </div><div class="verdict"></div>
+          <div class="expl"><b>Why:</b> A = (9)(6) = 54, and area is measured in square units — 54 cm².</div></div>
+
+        <div class="tq"><div class="qlesson">Lesson 41 · Q2</div><p class="qtext">What is the perimeter of a rectangle that is 12 in. long and 7 in. wide?</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="t2"><span>19 in.</span></label>
+            <label class="opt"><input type="radio" name="t2"><span>84 in.</span></label>
+            <label class="opt"><input type="radio" name="t2" data-correct="1"><span>38 in.</span></label>
+            <label class="opt"><input type="radio" name="t2"><span>26 in.</span></label>
+          </div><div class="verdict"></div>
+          <div class="expl"><b>Why:</b> p = 2(l + w) = 2(12 + 7) = 2(19) = 38 in. (84 would be the area.)</div></div>
+
+        <div class="tq"><div class="qlesson">Lesson 41 · Q3</div><p class="qtext">Use the Distributive Property to simplify 4(30 + 2).</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="t3"><span>122</span></label>
+            <label class="opt"><input type="radio" name="t3"><span>132</span></label>
+            <label class="opt"><input type="radio" name="t3"><span>92</span></label>
+            <label class="opt"><input type="radio" name="t3" data-correct="1"><span>128</span></label>
+          </div><div class="verdict"></div>
+          <div class="expl"><b>Why:</b> 4 · 30 + 4 · 2 = 120 + 8 = 128. (Check: 4(32) = 128.)</div></div>
+
+        <div class="tq"><div class="qlesson">Lesson 41 · Q4</div><p class="qtext">Simplify 3(n + 7).</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="t4"><span>3n + 7</span></label>
+            <label class="opt"><input type="radio" name="t4" data-correct="1"><span>3n + 21</span></label>
+            <label class="opt"><input type="radio" name="t4"><span>10n</span></label>
+            <label class="opt"><input type="radio" name="t4"><span>21n</span></label>
+          </div><div class="verdict"></div>
+          <div class="expl"><b>Why:</b> Distribute the 3 to both terms: 3 · n + 3 · 7 = 3n + 21.</div></div>
+
+        <div class="tq"><div class="qlesson">Lesson 41 · Q5</div><p class="qtext">Find the circumference of a circle with radius 5, using π = 3.14.</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="t5"><span>15.7</span></label>
+            <label class="opt"><input type="radio" name="t5"><span>78.5</span></label>
+            <label class="opt"><input type="radio" name="t5" data-correct="1"><span>31.4</span></label>
+            <label class="opt"><input type="radio" name="t5"><span>62.8</span></label>
+          </div><div class="verdict"></div>
+          <div class="expl"><b>Why:</b> C = 2πr = 2(3.14)(5) = 31.4.</div></div>
+
+        <div class="tq"><div class="qlesson">Lesson 42 · Q6</div><p class="qtext">Write 0.363636… with bar notation.</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="t6"><span class="math">0.3<span class="ol">6</span></span></label>
+            <label class="opt"><input type="radio" name="t6"><span class="math">0.<span class="ol">3</span></span></label>
+            <label class="opt"><input type="radio" name="t6" data-correct="1"><span class="math">0.<span class="ol">36</span></span></label>
+            <label class="opt"><input type="radio" name="t6"><span class="math"><span class="ol">0.36</span></span></label>
+          </div><div class="verdict"></div>
+          <div class="expl"><b>Why:</b> The pair "36" repeats, so the bar covers both digits: 0.<span class="ol">36</span>. The bar never goes over the whole number 0.</div></div>
+
+        <div class="tq"><div class="qlesson">Lesson 42 · Q7</div><p class="qtext">Round 0.<span class="ol">4</span> to the nearest hundredth.</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="t7" data-correct="1"><span>0.44</span></label>
+            <label class="opt"><input type="radio" name="t7"><span>0.45</span></label>
+            <label class="opt"><input type="radio" name="t7"><span>0.40</span></label>
+            <label class="opt"><input type="radio" name="t7"><span>0.04</span></label>
+          </div><div class="verdict"></div>
+          <div class="expl"><b>Why:</b> 0.<span class="ol">4</span> = 0.444…; the third decimal digit is 4 (less than 5), so it rounds to 0.44.</div></div>
+
+        <div class="tq"><div class="qlesson">Lesson 42 · Q8</div><p class="qtext">Which number is greatest: 0.7, 0.<span class="ol">7</span>, or 0.77?</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="t8"><span class="math">0.7</span></label>
+            <label class="opt"><input type="radio" name="t8"><span class="math">0.77</span></label>
+            <label class="opt"><input type="radio" name="t8" data-correct="1"><span class="math">0.<span class="ol">7</span></span></label>
+            <label class="opt"><input type="radio" name="t8"><span>They are all equal</span></label>
+          </div><div class="verdict"></div>
+          <div class="expl"><b>Why:</b> Expand: 0.70, 0.77, and 0.777… — the repeating decimal keeps going, so 0.<span class="ol">7</span> is greatest.</div></div>
+
+        <div class="tq"><div class="qlesson">Lesson 42 · Q9</div><p class="qtext">Write 2.1666… with bar notation.</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="t9"><span class="math">2.<span class="ol">16</span></span></label>
+            <label class="opt"><input type="radio" name="t9" data-correct="1"><span class="math">2.1<span class="ol">6</span></span></label>
+            <label class="opt"><input type="radio" name="t9"><span class="math">2.<span class="ol">6</span></span></label>
+            <label class="opt"><input type="radio" name="t9"><span class="math">2.16<span class="ol">6</span></span></label>
+          </div><div class="verdict"></div>
+          <div class="expl"><b>Why:</b> Only the 6 repeats, and it first appears in the hundredths place: 2.1<span class="ol">6</span>.</div></div>
+
+        <div class="tq"><div class="qlesson">Lesson 42 · Q10</div><p class="qtext">Write <span class="math"><span class="frac"><span class="n">5</span><span class="d">9</span></span></span> as a decimal.</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="t10"><span class="math">0.59</span></label>
+            <label class="opt"><input type="radio" name="t10"><span class="math">0.5<span class="ol">9</span></span></label>
+            <label class="opt"><input type="radio" name="t10"><span class="math">0.55</span></label>
+            <label class="opt"><input type="radio" name="t10" data-correct="1"><span class="math">0.<span class="ol">5</span></span></label>
+          </div><div class="verdict"></div>
+          <div class="expl"><b>Why:</b> 5 ÷ 9 = 0.555…, so the decimal is 0.<span class="ol">5</span>.</div></div>
+
+        <div class="tq"><div class="qlesson">Lesson 43 · Q11</div><p class="qtext">Write 0.6 as a reduced fraction.</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="t11"><span class="math"><span class="frac"><span class="n">6</span><span class="d">100</span></span></span></label>
+            <label class="opt"><input type="radio" name="t11" data-correct="1"><span class="math"><span class="frac"><span class="n">3</span><span class="d">5</span></span></span></label>
+            <label class="opt"><input type="radio" name="t11"><span class="math"><span class="frac"><span class="n">2</span><span class="d">3</span></span></span></label>
+            <label class="opt"><input type="radio" name="t11"><span class="math"><span class="frac"><span class="n">1</span><span class="d">6</span></span></span></label>
+          </div><div class="verdict"></div>
+          <div class="expl"><b>Why:</b> 0.6 = 6/10, and dividing top and bottom by 2 gives 3/5.</div></div>
+
+        <div class="tq"><div class="qlesson">Lesson 43 · Q12</div><p class="qtext">Write <span class="math"><span class="frac"><span class="n">7</span><span class="d">8</span></span></span> as a decimal.</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="t12"><span>0.78</span></label>
+            <label class="opt"><input type="radio" name="t12"><span>0.87</span></label>
+            <label class="opt"><input type="radio" name="t12" data-correct="1"><span>0.875</span></label>
+            <label class="opt"><input type="radio" name="t12"><span>0.8<span class="ol">7</span></span></label>
+          </div><div class="verdict"></div>
+          <div class="expl"><b>Why:</b> 7 ÷ 8 = 0.875 — it terminates.</div></div>
+
+        <div class="tq"><div class="qlesson">Lesson 43 · Q13</div><p class="qtext">Write 45% as a decimal.</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="t13"><span>4.5</span></label>
+            <label class="opt"><input type="radio" name="t13"><span>0.045</span></label>
+            <label class="opt"><input type="radio" name="t13" data-correct="1"><span>0.45</span></label>
+            <label class="opt"><input type="radio" name="t13"><span>45.0</span></label>
+          </div><div class="verdict"></div>
+          <div class="expl"><b>Why:</b> Shift the point 2 places left and drop the % sign: 45% = 0.45.</div></div>
+
+        <div class="tq"><div class="qlesson">Lesson 43 · Q14</div><p class="qtext">Write 1.75 as a mixed number in lowest terms.</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="t14" data-correct="1"><span class="math">1<span class="frac"><span class="n">3</span><span class="d">4</span></span></span></label>
+            <label class="opt"><input type="radio" name="t14"><span class="math">1<span class="frac"><span class="n">75</span><span class="d">100</span></span></span></label>
+            <label class="opt"><input type="radio" name="t14"><span class="math">1<span class="frac"><span class="n">7</span><span class="d">10</span></span></span></label>
+            <label class="opt"><input type="radio" name="t14"><span class="math"><span class="frac"><span class="n">7</span><span class="d">5</span></span></span></label>
+          </div><div class="verdict"></div>
+          <div class="expl"><b>Why:</b> 1.75 = 1 75/100; divide top and bottom by 25 → 1 3/4.</div></div>
+
+        <div class="tq"><div class="qlesson">Lesson 43 · Q15</div><p class="qtext">Write 120% as a decimal.</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="t15"><span>0.12</span></label>
+            <label class="opt"><input type="radio" name="t15"><span>12.0</span></label>
+            <label class="opt"><input type="radio" name="t15"><span>0.012</span></label>
+            <label class="opt"><input type="radio" name="t15" data-correct="1"><span>1.2</span></label>
+          </div><div class="verdict"></div>
+          <div class="expl"><b>Why:</b> Shift 2 places left: 120% = 1.20 = 1.2. Percents over 100% give decimals greater than 1.</div></div>
+
+        <div class="tq"><div class="qlesson">Lesson 44 · Q16</div><p class="qtext">Write 47 ÷ 5 with a remainder.</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="t16"><span>8 R 7</span></label>
+            <label class="opt"><input type="radio" name="t16" data-correct="1"><span>9 R 2</span></label>
+            <label class="opt"><input type="radio" name="t16"><span>9 R 5</span></label>
+            <label class="opt"><input type="radio" name="t16"><span>10 R 3</span></label>
+          </div><div class="verdict"></div>
+          <div class="expl"><b>Why:</b> 5 × 9 = 45, and 47 − 45 = 2 left over → 9 R 2.</div></div>
+
+        <div class="tq"><div class="qlesson">Lesson 44 · Q17</div><p class="qtext">Write 29 ÷ 6 as a reduced mixed number.</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="t17"><span class="math">4<span class="frac"><span class="n">6</span><span class="d">29</span></span></span></label>
+            <label class="opt"><input type="radio" name="t17"><span class="math">5<span class="frac"><span class="n">1</span><span class="d">6</span></span></span></label>
+            <label class="opt"><input type="radio" name="t17" data-correct="1"><span class="math">4<span class="frac"><span class="n">5</span><span class="d">6</span></span></span></label>
+            <label class="opt"><input type="radio" name="t17"><span class="math">4<span class="frac"><span class="n">5</span><span class="d">29</span></span></span></label>
+          </div><div class="verdict"></div>
+          <div class="expl"><b>Why:</b> 29 ÷ 6 = 4 R 5; the remainder 5 goes over the divisor 6 → 4 5/6.</div></div>
+
+        <div class="tq"><div class="qlesson">Lesson 44 · Q18</div><p class="qtext">Divide 7.5 ÷ 4 and round to the nearest hundredth.</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="t18"><span>1.87</span></label>
+            <label class="opt"><input type="radio" name="t18"><span>1.8</span></label>
+            <label class="opt"><input type="radio" name="t18"><span>1.875</span></label>
+            <label class="opt"><input type="radio" name="t18" data-correct="1"><span>1.88</span></label>
+          </div><div class="verdict"></div>
+          <div class="expl"><b>Why:</b> 7.5 ÷ 4 = 1.875 exactly; rounded to hundredths, the 5 rounds the 7 up → 1.88.</div></div>
+
+        <div class="tq"><div class="qlesson">Lesson 44 · Q19</div><p class="qtext">50 cookies are packed into boxes of 8. How many boxes are needed to pack all the cookies?</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="t19"><span>6 boxes</span></label>
+            <label class="opt"><input type="radio" name="t19" data-correct="1"><span>7 boxes</span></label>
+            <label class="opt"><input type="radio" name="t19"><span>6 R 2 boxes</span></label>
+            <label class="opt"><input type="radio" name="t19"><span>8 boxes</span></label>
+          </div><div class="verdict"></div>
+          <div class="expl"><b>Why:</b> 50 ÷ 8 = 6 R 2. The last 2 cookies still need a box, so round up to 7 boxes.</div></div>
+
+        <div class="tq"><div class="qlesson">Lesson 44 · Q20</div><p class="qtext">Write 38 ÷ 4 as a decimal.</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="t20" data-correct="1"><span>9.5</span></label>
+            <label class="opt"><input type="radio" name="t20"><span>9.25</span></label>
+            <label class="opt"><input type="radio" name="t20"><span>8.5</span></label>
+            <label class="opt"><input type="radio" name="t20"><span>9.2</span></label>
+          </div><div class="verdict"></div>
+          <div class="expl"><b>Why:</b> 38 ÷ 4 = 9 R 2, and 2/4 = 0.5, so the decimal is 9.5.</div></div>
+
+        <div class="tq"><div class="qlesson">Lesson 45 · Q21</div><p class="qtext">Divide: 4.8 ÷ 0.6</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="t21"><span>0.8</span></label>
+            <label class="opt"><input type="radio" name="t21"><span>80</span></label>
+            <label class="opt"><input type="radio" name="t21" data-correct="1"><span>8</span></label>
+            <label class="opt"><input type="radio" name="t21"><span>7</span></label>
+          </div><div class="verdict"></div>
+          <div class="expl"><b>Why:</b> Shift both points 1 place: 48 ÷ 6 = 8.</div></div>
+
+        <div class="tq"><div class="qlesson">Lesson 45 · Q22</div><p class="qtext">Divide: 0.72 ÷ 0.09</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="t22"><span>0.8</span></label>
+            <label class="opt"><input type="radio" name="t22" data-correct="1"><span>8</span></label>
+            <label class="opt"><input type="radio" name="t22"><span>80</span></label>
+            <label class="opt"><input type="radio" name="t22"><span>9</span></label>
+          </div><div class="verdict"></div>
+          <div class="expl"><b>Why:</b> Shift both points 2 places: 72 ÷ 9 = 8.</div></div>
+
+        <div class="tq"><div class="qlesson">Lesson 45 · Q23</div><p class="qtext">Divide: 15 ÷ 0.3</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="t23"><span>5</span></label>
+            <label class="opt"><input type="radio" name="t23"><span>0.5</span></label>
+            <label class="opt"><input type="radio" name="t23"><span>45</span></label>
+            <label class="opt"><input type="radio" name="t23" data-correct="1"><span>50</span></label>
+          </div><div class="verdict"></div>
+          <div class="expl"><b>Why:</b> Shift both points 1 place (annex a zero): 150 ÷ 3 = 50.</div></div>
+
+        <div class="tq"><div class="qlesson">Lesson 45 · Q24</div><p class="qtext">Divide: 6.25 ÷ 0.05</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="t24"><span>12.5</span></label>
+            <label class="opt"><input type="radio" name="t24"><span>1.25</span></label>
+            <label class="opt"><input type="radio" name="t24" data-correct="1"><span>125</span></label>
+            <label class="opt"><input type="radio" name="t24"><span>25</span></label>
+          </div><div class="verdict"></div>
+          <div class="expl"><b>Why:</b> Shift both points 2 places: 625 ÷ 5 = 125.</div></div>
+
+        <div class="tq"><div class="qlesson">Lesson 45 · Q25</div><p class="qtext">Solve: 0.4x = 3.6</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="t25"><span>x = 0.9</span></label>
+            <label class="opt"><input type="radio" name="t25"><span>x = 90</span></label>
+            <label class="opt"><input type="radio" name="t25"><span>x = 3.2</span></label>
+            <label class="opt"><input type="radio" name="t25" data-correct="1"><span>x = 9</span></label>
+          </div><div class="verdict"></div>
+          <div class="expl"><b>Why:</b> x = 3.6 ÷ 0.4 → shift both points: 36 ÷ 4 = 9.</div></div>
+
+        <div class="tq"><div class="qlesson">Cumulative · Q26</div><p class="qtext">Solve the proportion: <span class="math"><span class="frac"><span class="n">x</span><span class="d">6</span></span> = <span class="frac"><span class="n">5</span><span class="d">10</span></span></span></p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="t26"><span>x = 12</span></label>
+            <label class="opt"><input type="radio" name="t26" data-correct="1"><span>x = 3</span></label>
+            <label class="opt"><input type="radio" name="t26"><span>x = 30</span></label>
+            <label class="opt"><input type="radio" name="t26"><span>x = 2</span></label>
+          </div><div class="verdict"></div>
+          <div class="expl"><b>Why:</b> 5/10 = 1/2, and half of 6 is 3, so x = 3.</div></div>
+
+        <div class="tq"><div class="qlesson">Cumulative · Q27</div><p class="qtext">Add: <span class="math">2<span class="frac"><span class="n">1</span><span class="d">2</span></span> + 1<span class="frac"><span class="n">3</span><span class="d">4</span></span></span></p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="t27"><span class="math">3<span class="frac"><span class="n">4</span><span class="d">6</span></span></span></label>
+            <label class="opt"><input type="radio" name="t27"><span class="math">4<span class="frac"><span class="n">1</span><span class="d">2</span></span></span></label>
+            <label class="opt"><input type="radio" name="t27" data-correct="1"><span class="math">4<span class="frac"><span class="n">1</span><span class="d">4</span></span></span></label>
+            <label class="opt"><input type="radio" name="t27"><span class="math">3<span class="frac"><span class="n">1</span><span class="d">4</span></span></span></label>
+          </div><div class="verdict"></div>
+          <div class="expl"><b>Why:</b> Common denominator 4: 2 2/4 + 1 3/4 = 3 5/4 = 4 1/4.</div></div>
+
+        <div class="tq"><div class="qlesson">Cumulative · Q28</div><p class="qtext">Solve: 5k = 2.5</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="t28"><span>k = 12.5</span></label>
+            <label class="opt"><input type="radio" name="t28"><span>k = 2</span></label>
+            <label class="opt"><input type="radio" name="t28"><span>k = 0.05</span></label>
+            <label class="opt"><input type="radio" name="t28" data-correct="1"><span>k = 0.5</span></label>
+          </div><div class="verdict"></div>
+          <div class="expl"><b>Why:</b> k = 2.5 ÷ 5 = 0.5. Check: 5 × 0.5 = 2.5 ✓.</div></div>
+
+        <div class="tq"><div class="qlesson">Cumulative · Q29</div><p class="qtext">Find the mean of {4, 7, 9, 12, 8}.</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="t29"><span>9</span></label>
+            <label class="opt"><input type="radio" name="t29" data-correct="1"><span>8</span></label>
+            <label class="opt"><input type="radio" name="t29"><span>7</span></label>
+            <label class="opt"><input type="radio" name="t29"><span>40</span></label>
+          </div><div class="verdict"></div>
+          <div class="expl"><b>Why:</b> Sum = 4 + 7 + 9 + 12 + 8 = 40; mean = 40 ÷ 5 = 8.</div></div>
+
+        <div class="tq"><div class="qlesson">Cumulative · Q30</div><p class="qtext">A bag holds 3 red, 5 blue, and 2 green marbles. What is the probability of drawing a blue marble?</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="t30"><span class="math"><span class="frac"><span class="n">3</span><span class="d">10</span></span></span></label>
+            <label class="opt"><input type="radio" name="t30"><span class="math"><span class="frac"><span class="n">5</span><span class="d">8</span></span></span></label>
+            <label class="opt"><input type="radio" name="t30" data-correct="1"><span class="math"><span class="frac"><span class="n">1</span><span class="d">2</span></span></span></label>
+            <label class="opt"><input type="radio" name="t30"><span class="math"><span class="frac"><span class="n">2</span><span class="d">5</span></span></span></label>
+          </div><div class="verdict"></div>
+          <div class="expl"><b>Why:</b> There are 5 blue marbles out of 3 + 5 + 2 = 10 total: 5/10 = 1/2.</div></div>
+
+        <div class="testbtns no-print">
+          <button class="btn" id="gradeBtn" type="button">Grade My Test</button>
+          <button class="btn ghost" id="resetBtn" type="button">Reset Test</button>
+        </div>
+        <p class="secsub no-print" id="testHint">Score appears here after grading — every question shows its explanation either way, so review the ones you missed.</p>
+      </section>
+
+      <footer class="foot">
+        <p>Saxon Math Course 2 · Test 8 covers Lessons 41–45. Good luck — you've got this.</p>
+      </footer>
+    </div>
+
+    <script>
+      // ---------- Answer parsing ----------
+      // Accepts decimals ("0.625"), fractions ("3/8"), mixed numbers ("1 5/7"),
+      // ratios ("3:5" = 3/5), percents and dollar amounts ("$0.71").
+      function parseNum(raw) {
+        if (raw == null) return NaN;
+        var s = String(raw).trim().replace(/\$/g, "").replace(/%/g, "").replace(/,/g, "");
+        var m;
+        // mixed number: "1 5/7" or "-1 5/7"
+        m = s.match(/^(-?)(\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+        if (m) {
+          var den = parseInt(m[4], 10);
+          if (den === 0) return NaN;
+          var mag = parseInt(m[2], 10) + parseInt(m[3], 10) / den;
+          return m[1] === "-" ? -mag : mag;
+        }
+        // plain fraction "3/8"
+        m = s.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/);
+        if (m) { var d2 = parseFloat(m[2]); return d2 === 0 ? NaN : parseFloat(m[1]) / d2; }
+        // ratio "3:5"
+        m = s.match(/^(-?\d+(?:\.\d+)?)\s*:\s*(\d+(?:\.\d+)?)$/);
+        if (m) { var d3 = parseFloat(m[2]); return d3 === 0 ? NaN : parseFloat(m[1]) / d3; }
+        var v = parseFloat(s);
+        return isNaN(v) ? NaN : v;
+      }
+
+      function normText(s) {
+        return String(s == null ? "" : s).toLowerCase().replace(/\s+/g, "");
+      }
+
+      function inputIsCorrect(inp) {
+        var type = inp.getAttribute("data-type") || "num";
+        var expected = inp.getAttribute("data-ans");
+        var val = inp.value;
+        if (!String(val).trim()) return false;
+        if (type === "text") return normText(val) === normText(expected);
+        if (type === "list") {
+          var got = val.split(",").map(parseNum).filter(function (x) { return !isNaN(x); }).sort(function (a, b) { return a - b; });
+          var want = expected.split(",").map(parseNum).sort(function (a, b) { return a - b; });
+          if (got.length !== want.length) return false;
+          return got.every(function (x, i) { return Math.abs(x - want[i]) < 0.001; });
+        }
+        var a = parseNum(val), b = parseNum(expected);
+        if (isNaN(a) || isNaN(b)) return false;
+        return Math.abs(a - b) < 0.0015;
+      }
+
+      // ---------- Practice checking ----------
+      var probs = Array.prototype.slice.call(document.querySelectorAll(".prob"));
+      var progTotal = document.getElementById("progTotal");
+      var progCount = document.getElementById("progCount");
+      if (progTotal) progTotal.textContent = probs.length;
+
+      function updateProgress() {
+        var n = probs.filter(function (p) { return p.getAttribute("data-state") === "correct"; }).length;
+        if (progCount) progCount.textContent = n;
+      }
+
+      probs.forEach(function (prob) {
+        var checkBtn = prob.querySelector(".checkbtn");
+        var solBtn = prob.querySelector(".solbtn");
+        var sol = prob.querySelector(".sol");
+        var fb = prob.querySelector(".fb");
+        if (solBtn && sol) {
+          solBtn.addEventListener("click", function () {
+            var open = sol.classList.toggle("open");
+            solBtn.textContent = open ? "Hide step-by-step solution" : "Show step-by-step solution";
+          });
+        }
+        if (!checkBtn) return;
+        checkBtn.addEventListener("click", function () {
+          var inputs = Array.prototype.slice.call(prob.querySelectorAll("input.ans"));
+          var radios = Array.prototype.slice.call(prob.querySelectorAll(".opts input[type=radio]"));
+          var allOk = true, anyAnswered = false;
+          inputs.forEach(function (inp) {
+            var ok = inputIsCorrect(inp);
+            if (String(inp.value).trim()) anyAnswered = true;
+            inp.classList.toggle("good", ok && !!String(inp.value).trim());
+            inp.classList.toggle("bad", !ok && !!String(inp.value).trim());
+            if (!ok) allOk = false;
+          });
+          if (radios.length) {
+            var checked = radios.filter(function (r) { return r.checked; });
+            if (checked.length) anyAnswered = true;
+            var mcOk = checked.length > 0 && checked[0].hasAttribute("data-correct");
+            if (!mcOk) allOk = false;
+          }
+          if (!inputs.length && !radios.length) allOk = false;
+          prob.classList.toggle("right", allOk);
+          prob.classList.toggle("wrong", !allOk);
+          prob.setAttribute("data-state", allOk ? "correct" : "wrong");
+          fb.className = "fb show " + (allOk ? "ok" : "no");
+          if (!anyAnswered) {
+            fb.textContent = "Type an answer first, then press Check.";
+          } else if (allOk) {
+            fb.textContent = "Correct! Nice work.";
+          } else {
+            fb.textContent = "Not quite — check your work, or open the step-by-step solution below.";
+          }
+          updateProgress();
+        });
+      });
+
+      // ---------- Mini-test grading ----------
+      var tqs = Array.prototype.slice.call(document.querySelectorAll(".tq"));
+      var banner = document.getElementById("scoreBanner");
+      var gradeBtn = document.getElementById("gradeBtn");
+      var resetBtn = document.getElementById("resetBtn");
+
+      gradeBtn.addEventListener("click", function () {
+        var score = 0, unanswered = 0;
+        tqs.forEach(function (q, i) {
+          var radios = Array.prototype.slice.call(q.querySelectorAll("input[type=radio]"));
+          var checked = radios.filter(function (r) { return r.checked; })[0];
+          var verdict = q.querySelector(".verdict");
+          q.classList.add("graded");
+          if (!checked) {
+            unanswered++;
+            q.classList.remove("right"); q.classList.add("wrong");
+            verdict.textContent = "Not answered — the correct answer is highlighted in the explanation below.";
+          } else if (checked.hasAttribute("data-correct")) {
+            score++;
+            q.classList.add("right"); q.classList.remove("wrong");
+            verdict.textContent = "✓ Correct";
+          } else {
+            q.classList.remove("right"); q.classList.add("wrong");
+            verdict.textContent = "✗ Not quite — see the explanation below.";
+          }
+        });
+        var pct = Math.round((score / tqs.length) * 100);
+        var msg;
+        if (pct >= 90) msg = "Outstanding — you're ready for Test 8!";
+        else if (pct >= 75) msg = "Strong work — review the missed questions below and you'll be set.";
+        else if (pct >= 50) msg = "Good start — re-study the lessons for the questions you missed, then try again.";
+        else msg = "Keep going — work through the lesson guides and practice problems above, then retake this check.";
+        banner.innerHTML = "Your score: <span class=\"big\">" + score + " / " + tqs.length + "</span> (" + pct + "%)" +
+          (unanswered ? "<br>" + unanswered + " question(s) left unanswered." : "") + "<br>" + msg;
+        banner.classList.add("show");
+        banner.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      resetBtn.addEventListener("click", function () {
+        tqs.forEach(function (q) {
+          q.classList.remove("graded", "right", "wrong");
+          q.querySelectorAll("input[type=radio]").forEach(function (r) { r.checked = false; });
+          var v = q.querySelector(".verdict"); if (v) v.textContent = "";
+        });
+        banner.classList.remove("show");
+        banner.innerHTML = "";
+        document.getElementById("minitest").scrollIntoView({ behavior: "smooth" });
+      });
+    </script>
+  </body>
+</html>
