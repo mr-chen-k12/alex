@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>12-30Alex — Saxon Math Course 2 · Lesson 49</title>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)'],['$','$']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root{
+  --bg:#f7f3ec; --card:#fffdf8; --ink:#1e2a26; --muted:#5c6b64; --line:#d9d0bf;
+  --accent:#0f6b4f; --accent-ink:#fff; --soft:#e6efe9; --gold:#b7791f; --fig-bg:#ffffff;
+  --shadow:0 1px 3px rgba(30,42,38,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#141a17; --card:#1d2521; --ink:#eef3f0; --muted:#a7b5ad; --line:#35423b; --accent:#3ecf9a; --accent-ink:#0b1712; --soft:#24332c; --fig-bg:#f4f1e8; --shadow:none;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 56px}
+header{padding:10px 0 18px;border-bottom:3px solid var(--accent)}
+.kicker{font-family:system-ui,sans-serif;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:2rem;line-height:1.1;margin:.3rem 0 .4rem}
+.sub{color:var(--muted);font-family:system-ui,sans-serif;font-size:.95rem;margin:0}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:16px 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5}
+button{font-family:system-ui,sans-serif;font-weight:600;cursor:pointer;border-radius:999px;border:1px solid var(--accent);min-height:40px;padding:9px 16px;font-size:.92rem}
+.btn-main{background:var(--accent);color:var(--accent-ink)}
+.btn-ghost{background:transparent;color:var(--accent)}
+.btn-sol{background:var(--accent);color:var(--accent-ink);margin-top:12px}
+h2{font-size:1.45rem;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.sec-intro{color:var(--muted);font-family:system-ui,sans-serif;font-size:.92rem;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;margin:0 0 14px;box-shadow:var(--shadow)}
+.qhead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.num{font-family:system-ui,sans-serif;font-weight:800;color:var(--accent);font-size:1.05rem}
+.tag{font-family:system-ui,sans-serif;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;background:var(--soft);border:1px solid var(--line);padding:3px 8px;border-radius:999px;color:var(--muted)}
+.q p{margin:.35rem 0}
+.solution{display:none;margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.solution.open{display:block}
+.ans{font-weight:700}
+.fig{background:var(--fig-bg);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0;text-align:center;color:#1e2a26}
+.fig figcaption{font-family:system-ui,sans-serif;font-size:.82rem;color:#5c6b64;margin-top:8px}
+svg{max-width:100%;height:auto}
+table{border-collapse:collapse;margin:10px auto;font-family:system-ui,sans-serif}
+th,td{border:1.5px solid #1e2a26;padding:10px 18px;text-align:left}
+th{background:#dbe7df}
+.stack{font-family:ui-monospace,Menlo,monospace;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 16px;display:inline-block;line-height:1.7;white-space:pre}
+footer{color:var(--muted);font-family:system-ui,sans-serif;font-size:.85rem;margin-top:28px;text-align:center}
+.tri-row{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+.tri-row figure{margin:0;text-align:center}
+@media(max-width:560px){h1{font-size:1.65rem}.card{padding:15px}th,td{padding:8px 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Saxon Math · Course 2 · Lesson 49</div>
+  <h1>12-30Alex — Adding &amp; Subtracting Mixed Measures</h1>
+  <p class="sub">Lesson Practice a–i, then Written Practice 1–30, in order. Work each problem first — every answer is hidden until you tap <strong>Show solution</strong>. Open with internet on so MathJax can typeset the math.</p>
+</header>
+
+<div class="note"><strong>How to use this page:</strong> Solve sequentially. Figures from the book are drawn with the question, not hidden in the solution. Use <em>Reveal all</em> only when you want to check the whole set at once.</div>
+<div class="controls">
+  <button class="btn-main" id="revealAll" type="button">Reveal all solutions</button>
+  <button class="btn-ghost" id="hideAll" type="button">Hide all solutions</button>
+</div>
+
+<h2>Lesson Practice</h2>
+<p class="sec-intro">Converting and adding / subtracting measures — inches, feet, yards, hours, minutes, seconds, and days.</p>
+
+<!-- a -->
+<article class="card"><div class="qhead"><span class="num">a.</span></div>
+<div class="q"><p>Change \(70\) inches to feet and inches.</p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>Divide by \(12\) inches per foot:</p><p>\[70 \div 12 = 5 \text{ remainder } 10\]</p><p class="ans">Answer: \(\mathbf{5\text{ ft }10\text{ in.}}\)</p></div></article>
+
+<!-- b -->
+<article class="card"><div class="qhead"><span class="num">b.</span></div>
+<div class="q"><p>Change \(6\) feet \(3\) inches to inches.</p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>\[6 \cdot 12 + 3 = 72 + 3 = 75\]</p><p class="ans">Answer: \(\mathbf{75\text{ in.}}\)</p></div></article>
+
+<!-- c -->
+<article class="card"><div class="qhead"><span class="num">c.</span></div>
+<div class="q"><p>Simplify: \(5\text{ ft }20\text{ in.}\)</p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>\(20\text{ in.} = 1\text{ ft }8\text{ in.}\), so add the extra foot:</p><p>\[5\text{ ft} + 1\text{ ft }8\text{ in.} = 6\text{ ft }8\text{ in.}\]</p><p class="ans">Answer: \(\mathbf{6\text{ ft }8\text{ in.}}\)</p></div></article>
+
+<!-- d -->
+<article class="card"><div class="qhead"><span class="num">d.</span></div>
+<div class="q"><p>Add: \(2\text{ yd }1\text{ ft }8\text{ in.} + 1\text{ yd }2\text{ ft }9\text{ in.}\)</p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>Inches: \(8+9=17\text{ in.}=1\text{ ft }5\text{ in.}\)<br>Feet: \(1+2+1=4\text{ ft}=1\text{ yd }1\text{ ft}\)<br>Yards: \(2+1+1=4\text{ yd}\)</p><p class="ans">Answer: \(\mathbf{4\text{ yd }1\text{ ft }5\text{ in.}}\)</p></div></article>
+
+<!-- e -->
+<article class="card"><div class="qhead"><span class="num">e.</span></div>
+<div class="q"><p>Add: \(5\text{ hr }42\text{ min }53\text{ s} + 6\text{ hr }17\text{ min }27\text{ s}\)</p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>Seconds: \(53+27=80\text{ s}=1\text{ min }20\text{ s}\)<br>Minutes: \(42+17+1=60\text{ min}=1\text{ hr}\)<br>Hours: \(5+6+1=12\text{ hr}\)</p><p class="ans">Answer: \(\mathbf{12\text{ hr }0\text{ min }20\text{ s}}\)</p></div></article>
+
+<!-- f -->
+<article class="card"><div class="qhead"><span class="num">f.</span><span class="tag">Connect · Subtract</span></div>
+<div class="q"><p>Subtract:</p><p><span class="stack">  3 hr        3 s
+− 1 hr 15 min 55 s</span></p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>Rewrite by borrowing: \(3\text{ hr }0\text{ min }3\text{ s} = 2\text{ hr }59\text{ min }63\text{ s}\). Then subtract column by column:</p><p>\[2\text{ hr }59\text{ min }63\text{ s} - 1\text{ hr }15\text{ min }55\text{ s}\]</p><p class="ans">Answer: \(\mathbf{1\text{ hr }44\text{ min }8\text{ s}}\)</p></div></article>
+
+<!-- g -->
+<article class="card"><div class="qhead"><span class="num">g.</span><span class="tag">Connect · Subtract</span></div>
+<div class="q"><p>Subtract:</p><p><span class="stack">  8 yd 1 ft 5 in.
+− 3 yd 2 ft 7 in.</span></p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>Borrow: \(8\text{ yd }1\text{ ft }5\text{ in.} = 7\text{ yd }3\text{ ft }17\text{ in.}\) Then subtract:</p><p class="ans">Answer: \(\mathbf{4\text{ yd }1\text{ ft }10\text{ in.}}\)</p></div></article>
+
+<!-- h -->
+<article class="card"><div class="qhead"><span class="num">h.</span></div>
+<div class="q"><p>\(2\text{ days }3\text{ hr }30\text{ min} - 1\text{ day }8\text{ hr }45\text{ min}\)</p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>Borrow: \(2\text{ d }3\text{ hr }30\text{ min} = 1\text{ d }26\text{ hr }90\text{ min}\). Then subtract:</p><p>\[1\text{ d }26\text{ hr }90\text{ min} - 1\text{ d }8\text{ hr }45\text{ min} = 18\text{ hr }45\text{ min}\]</p><p class="ans">Answer: \(\mathbf{18\text{ hr }45\text{ min}}\)</p></div></article>
+
+<!-- i -->
+<article class="card"><div class="qhead"><span class="num">i.</span><span class="tag">Justify</span></div>
+<div class="q"><p>How can you check your answer to exercise h?</p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>Add the difference to the number subtracted. If you get the original number, the subtraction is correct:</p><p>\[18\text{ hr }45\text{ min} + 1\text{ day }8\text{ hr }45\text{ min} = 2\text{ days }3\text{ hr }30\text{ min} \checkmark\]</p></div></article>
+
+<h2>Written Practice</h2>
+<p class="sec-intro">Problems 1–30, in book order.</p>
+
+<!-- 1 -->
+<article class="card"><div class="qhead"><span class="num">1.</span></div>
+<div class="q"><p>What is the quotient when the sum of \(0.2\) and \(0.05\) is divided by the product of \(0.2\) and \(0.05\)?</p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>Sum: \(0.2+0.05=0.25\). &nbsp; Product: \(0.2 \times 0.05 = 0.01\).</p><p>\[0.25 \div 0.01 = 25\]</p><p class="ans">Answer: \(\mathbf{25}\)</p></div></article>
+
+<!-- 2 -->
+<article class="card"><div class="qhead"><span class="num">2.</span></div>
+<div class="q"><p>Darren carried the football \(20\) times and gained a total of \(184\) yards. What was the average number of yards he gained on each carry? Write the answer as a decimal number.</p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>\[184 \div 20 = 9.2\]</p><p class="ans">Answer: \(\mathbf{9.2}\) yards per carry</p></div></article>
+
+<!-- 3 -->
+<article class="card"><div class="qhead"><span class="num">3.</span><span class="tag">Analyze</span></div>
+<div class="q"><p>At a liquidation sale Louisa bought two dozen pens for six dollars. What was the cost of each pen?</p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>Two dozen \(= 24\) pens.</p><p>\[\$6 \div 24 = \$0.25\]</p><p class="ans">Answer: \(\mathbf{\$0.25}\) per pen</p></div></article>
+
+<!-- 4 -->
+<article class="card"><div class="qhead"><span class="num">4.</span></div>
+<div class="q"><p>Jeffrey counted the sides on three octagons, two hexagons, a pentagon, and two quadrilaterals. Altogether, how many sides did he count?</p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>\[3(8) + 2(6) + 5 + 2(4) = 24 + 12 + 5 + 8 = 49\]</p><p class="ans">Answer: \(\mathbf{49}\) sides</p></div></article>
+
+<!-- 5 -->
+<article class="card"><div class="qhead"><span class="num">5.</span></div>
+<div class="q"><p>What is the mean of these numbers?</p><p style="text-align:center">\(6.21,\ 4.38,\ 7.5,\ 6.3,\ 5.91,\ 8.04\)</p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>Sum: \(6.21+4.38+7.5+6.3+5.91+8.04 = 38.34\)</p><p>\[38.34 \div 6 = 6.39\]</p><p class="ans">Answer: \(\mathbf{6.39}\)</p></div></article>
+
+<!-- 6 -->
+<article class="card"><div class="qhead"><span class="num">6.</span></div>
+<div class="q"><p>Read this statement. Then answer the questions that follow.</p><p><em>Only two ninths of the \(72\) billy goats were gruff. The rest were cordial.</em></p><p><strong>a.</strong> How many of the billy goats were cordial?<br><strong>b.</strong> What was the ratio of gruff billy goats to cordial billy goats?</p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>Gruff: \(\frac{2}{9} \cdot 72 = 16\). &nbsp; Cordial: \(72-16=56\).</p><p>Ratio: \(16:56 = 2:7\) (divide both by \(8\)).</p><p class="ans">a. \(\mathbf{56}\) &nbsp;·&nbsp; b. \(\mathbf{2:7}\)</p></div></article>
+
+<!-- 7 -->
+<article class="card"><div class="qhead"><span class="num">7.</span></div>
+<div class="q"><p>Arrange these numbers in order from least to greatest:</p><p style="text-align:center">\(0.\overline{5},\ 0.5,\ 0.\overline{54}\)</p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>Expand each decimal:</p><p>\[0.5 = 0.500\ldots \qquad 0.\overline{54}=0.5454\ldots \qquad 0.\overline{5}=0.555\ldots\]</p><p class="ans">Order: \(\mathbf{0.5,\ 0.\overline{54},\ 0.\overline{5}}\)</p></div></article>
+
+<!-- 8 -->
+<article class="card"><div class="qhead"><span class="num">8.</span></div>
+<div class="q"><p><strong>a.</strong> Estimate the length of segment \(AB\) in inches.</p>
+<figure class="fig">
+<svg width="520" height="70" viewBox="0 0 520 70" role="img" aria-label="Segment AB">
+  <polyline points="30,35 490,35" fill="none" stroke="#1e2a26" stroke-width="2.5"/>
+  <circle cx="30" cy="35" r="5" fill="#1e2a26"/><circle cx="490" cy="35" r="5" fill="#1e2a26"/>
+  <text x="30" y="62" text-anchor="middle" font-size="18" font-style="italic">A</text>
+  <text x="490" y="62" text-anchor="middle" font-size="18" font-style="italic">B</text>
+</svg>
+<figcaption>Segment \(AB\) — estimate first, then measure the printed book page.</figcaption>
+</figure>
+<p><strong>b.</strong> Measure the length of segment \(AB\) to the nearest eighth of an inch.</p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>The printed segment is about \(4\) inches long. Measure your printed copy with a ruler — a photo or screen can be scaled, so the screen length is not the book length.</p><p class="ans">a. About \(\mathbf{4\text{ in.}}\) &nbsp;·&nbsp; b. About \(\mathbf{4\text{ in.}}\) to the nearest \(\frac18\) in. in the book</p></div></article>
+
+<!-- 9 -->
+<article class="card"><div class="qhead"><span class="num">9.</span><span class="tag">Connect</span></div>
+<div class="q"><p>Write each of these numbers as a percent:</p><p><strong>a.</strong> \(0.9\) &nbsp;&nbsp; <strong>b.</strong> \(1\frac{3}{5}\) &nbsp;&nbsp; <strong>c.</strong> \(\frac{5}{6}\)</p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>a. \(0.9 \times 100\% = 90\%\)<br>b. \(1\frac35 = 1.6 \to 160\%\)<br>c. \(\frac56 \times 100\% = 83\frac13\%\)</p><p class="ans">a. \(\mathbf{90\%}\) · b. \(\mathbf{160\%}\) · c. \(\mathbf{83\frac13\%}\)</p></div></article>
+
+<!-- 10 -->
+<article class="card"><div class="qhead"><span class="num">10.</span><span class="tag">Connect</span></div>
+<div class="q"><p>Complete the table.</p>
+<figure class="fig"><table>
+<tr><th>Fraction</th><th>Decimal</th><th>Percent</th></tr>
+<tr><td><strong>a.</strong></td><td><strong>b.</strong></td><td>75%</td></tr>
+<tr><td><strong>c.</strong></td><td><strong>d.</strong></td><td>5%</td></tr>
+</table></figure></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>\(75\% = 0.75 = \frac{75}{100} = \frac34\). &nbsp; \(5\% = 0.05 = \frac{5}{100} = \frac1{20}\).</p><p class="ans">a. \(\mathbf{\frac34}\) · b. \(\mathbf{0.75}\) · c. \(\mathbf{\frac1{20}}\) · d. \(\mathbf{0.05}\)</p></div></article>
+
+<!-- 11 -->
+<article class="card"><div class="qhead"><span class="num">11.</span><span class="tag">Analyze</span></div>
+<div class="q"><p>Mathea's resting heart rate is \(62\) beats per minute. While she is resting, about how many times will her heart beat in an hour?</p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>One hour \(=60\) minutes:</p><p>\[62 \times 60 = 3720\]</p><p class="ans">Answer: \(\mathbf{3720}\) beats</p></div></article>
+
+<!-- 12 -->
+<article class="card"><div class="qhead"><span class="num">12.</span></div>
+<div class="q"><p>What is the probability of rolling an even prime number with one roll of a number cube? Write the probability as a fraction and as a decimal number rounded to the nearest hundredth.</p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>The primes on a cube are \(2,3,5\). Only \(2\) is even, so \(1\) favorable outcome out of \(6\):</p><p>\[P = \frac16 \approx 0.166\ldots \approx 0.17\]</p><p class="ans">Answer: \(\mathbf{\frac16}\), about \(\mathbf{0.17}\)</p></div></article>
+
+<!-- 13 -->
+<article class="card"><div class="qhead"><span class="num">13.</span></div>
+<div class="q"><p>A \(\frac12\)-by-\(\frac12\)-inch square was cut from a \(1\)-by-\(1\)-inch square.</p>
+<figure class="fig">
+<svg width="260" height="250" viewBox="0 0 260 250" role="img" aria-label="One inch square with lower left half-inch square removed">
+  <!-- remaining figure: polyline outline -->
+  <polyline points="60,30 210,30 210,180 135,180 135,105 60,105 60,30" fill="#dbe7df" stroke="#1e2a26" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- dashed cut lines -->
+  <polyline points="135,105 135,180" fill="none" stroke="#888" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="135" y="18" text-anchor="middle" font-size="15">1 in.</text>
+  <text x="228" y="108" font-size="15">1 in.</text>
+  <text x="18" y="72" font-size="15">½ in.</text>
+  <text x="155" y="202" font-size="15">½ in.</text>
+</svg>
+<figcaption>The remaining figure: the lower-left \(\frac12\) in. square is removed.</figcaption>
+</figure>
+<p><strong>a.</strong> What was the area of the original square?<br><strong>b.</strong> What is the area of the square that was removed?<br><strong>c.</strong> What is the area of the remaining figure?</p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>a. \(1 \times 1 = 1\text{ in}^2\)<br>b. \(\frac12 \times \frac12 = \frac14\text{ in}^2\)<br>c. \(1 - \frac14 = \frac34\text{ in}^2\)</p><p class="ans">a. \(\mathbf{1\text{ in}^2}\) · b. \(\mathbf{\frac14\text{ in}^2}\) · c. \(\mathbf{\frac34\text{ in}^2}\)</p></div></article>
+
+<!-- 14 -->
+<article class="card"><div class="qhead"><span class="num">14.</span></div>
+<div class="q"><p>What is the perimeter of the figure in problem 13?</p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>Trace every side of the remaining figure — the notch adds two \(\frac12\)-in. sides:</p><p>\[1 + 1 + \tfrac12 + \tfrac12 + \tfrac12 + \tfrac12 = 4\text{ in.}\]</p><p class="ans">Answer: \(\mathbf{4\text{ in.}}\)</p></div></article>
+
+<!-- 15 -->
+<article class="card"><div class="qhead"><span class="num">15.</span><span class="tag">Generalize</span></div>
+<div class="q"><p>The figures below show a triangle with sides \(6\) cm, \(8\) cm, and \(10\) cm long in three orientations. What is the height of the triangle when the base is</p>
+<figure class="fig"><div class="tri-row">
+  <figure>
+  <svg width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="Triangle base 6">
+    <polyline points="30,120 105,120 105,25 30,120" fill="none" stroke="#1e2a26" stroke-width="2.2" stroke-linejoin="round"/>
+    <polyline points="93,120 93,108 105,108" fill="none" stroke="#1e2a26" stroke-width="1.5"/>
+    <text x="62" y="140" text-anchor="middle" font-size="15">6</text>
+    <text x="118" y="78" font-size="15">8</text>
+    <text x="48" y="65" font-size="15">10</text>
+  </svg><figcaption>a. 6 cm?</figcaption></figure>
+  <figure>
+  <svg width="170" height="150" viewBox="0 0 170 150" role="img" aria-label="Triangle base 8">
+    <polyline points="30,120 135,120 30,35 30,120" fill="none" stroke="#1e2a26" stroke-width="2.2" stroke-linejoin="round"/>
+    <polyline points="30,108 42,108 42,120" fill="none" stroke="#1e2a26" stroke-width="1.5"/>
+    <text x="82" y="140" text-anchor="middle" font-size="15">8</text>
+    <text x="12" y="82" font-size="15">6</text>
+    <text x="82" y="65" font-size="15">10</text>
+  </svg><figcaption>b. 8 cm?</figcaption></figure>
+  <figure>
+  <svg width="210" height="150" viewBox="0 0 210 150" role="img" aria-label="Triangle base 10 with dashed altitude">
+    <polyline points="20,120 190,120 118,42 20,120" fill="none" stroke="#1e2a26" stroke-width="2.2" stroke-linejoin="round"/>
+    <polyline points="118,42 118,120" fill="none" stroke="#1e2a26" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <polyline points="106,120 106,108 118,108" fill="none" stroke="#1e2a26" stroke-width="1.5"/>
+    <polyline points="118,54 106,54 106,42" fill="none" stroke="#1e2a26" stroke-width="1.3"/>
+    <text x="105" y="140" text-anchor="middle" font-size="15">10</text>
+    <text x="52" y="72" font-size="15">8</text>
+    <text x="162" y="72" font-size="15">6</text>
+  </svg><figcaption>c. 10 cm?</figcaption></figure>
+</div></figure></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>First find the area using the legs of the right triangle:</p><p>\[A = \tfrac12(6)(8) = 24\text{ cm}^2\]</p><p>a. Base \(6\): the height is the other leg, \(8\) cm.<br>b. Base \(8\): the height is the other leg, \(6\) cm.<br>c. Base \(10\): \(\frac12(10)h = 24 \Rightarrow 5h = 24 \Rightarrow h = 4.8\) cm.</p><p class="ans">a. \(\mathbf{8\text{ cm}}\) · b. \(\mathbf{6\text{ cm}}\) · c. \(\mathbf{4.8\text{ cm}}\)</p></div></article>
+
+<p class="sec-intro" style="margin-top:18px"><strong>Solve:</strong></p>
+
+<!-- 16 -->
+<article class="card"><div class="qhead"><span class="num">16.</span></div>
+<div class="q"><p>\(\dfrac{y}{100} = \dfrac{18}{45}\)</p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>\(\frac{18}{45} = 0.4\), so \(\frac{y}{100}=0.4\) and \(y = 0.4 \times 100\).</p><p class="ans">Answer: \(y = \mathbf{40}\)</p></div></article>
+
+<!-- 17 -->
+<article class="card"><div class="qhead"><span class="num">17.</span></div>
+<div class="q"><p>\(\dfrac{35}{40} = \dfrac{1.4}{m}\)</p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>Cross-multiply: \(35m = 40(1.4) = 56\), so \(m = 56 \div 35\).</p><p class="ans">Answer: \(m = \mathbf{1.6}\)</p></div></article>
+
+<!-- 18 -->
+<article class="card"><div class="qhead"><span class="num">18.</span></div>
+<div class="q"><p>\(\dfrac12 - n = \dfrac16\)</p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>\[n = \frac12 - \frac16 = \frac36 - \frac16 = \frac26 = \frac13\]</p><p class="ans">Answer: \(n = \mathbf{\dfrac13}\)</p></div></article>
+
+<!-- 19 -->
+<article class="card"><div class="qhead"><span class="num">19.</span></div>
+<div class="q"><p>\(9d = 2.61\)</p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>\[d = 2.61 \div 9 = 0.29\]</p><p class="ans">Answer: \(d = \mathbf{0.29}\)</p></div></article>
+
+<p class="sec-intro" style="margin-top:18px"><strong>Simplify:</strong></p>
+
+<!-- 20 -->
+<article class="card"><div class="qhead"><span class="num">20.</span></div>
+<div class="q"><p>\(\sqrt{100} + 4^3\)</p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>\(\sqrt{100}=10\) and \(4^3 = 4\cdot4\cdot4 = 64\).</p><p>\[10 + 64 = 74\]</p><p class="ans">Answer: \(\mathbf{74}\)</p></div></article>
+
+<!-- 21 -->
+<article class="card"><div class="qhead"><span class="num">21.</span></div>
+<div class="q"><p>\(3.14 \times 10^4\)</p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>Move the decimal point \(4\) places to the right: \(3.14 \to 31{,}400\).</p><p class="ans">Answer: \(\mathbf{31{,}400}\)</p></div></article>
+
+<!-- 22 -->
+<article class="card"><div class="qhead"><span class="num">22.</span></div>
+<div class="q"><p>\(3\frac34 + \left(4\frac16 - 2\frac12\right)\)</p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>Parentheses first: \(4\frac16 - 2\frac12 = 4\frac16 - 2\frac36 = 1\frac46 = 1\frac23\).</p><p>\[3\tfrac34 + 1\tfrac23 = 3\tfrac{9}{12} + 1\tfrac{8}{12} = 4\tfrac{17}{12} = 5\tfrac{5}{12}\]</p><p class="ans">Answer: \(\mathbf{5\frac{5}{12}}\)</p></div></article>
+
+<!-- 23 -->
+<article class="card"><div class="qhead"><span class="num">23.</span></div>
+<div class="q"><p>\(6\frac23 \cdot \left(3\frac34 \div 1\frac12\right)\)</p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>Parentheses first: \(3\frac34 \div 1\frac12 = \frac{15}{4} \cdot \frac23 = \frac52\).</p><p>\[\frac{20}{3} \cdot \frac52 = \frac{50}{3} = 16\tfrac23\]</p><p class="ans">Answer: \(\mathbf{16\frac23}\)</p></div></article>
+
+<!-- 24 -->
+<article class="card"><div class="qhead"><span class="num">24.</span><span class="tag">Connect</span></div>
+<div class="q"><p>Add:</p><p><span class="stack">   3 days  8 hr 15 min
++ 2 days 15 hr 45 min</span></p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>Minutes: \(15+45=60\text{ min}=1\) hr.<br>Hours: \(8+15+1=24\text{ hr}=1\) day.<br>Days: \(3+2+1=6\) days.</p><p class="ans">Answer: \(\mathbf{6\text{ days}}\)</p></div></article>
+
+<!-- 25 -->
+<article class="card"><div class="qhead"><span class="num">25.</span></div>
+<div class="q"><p>Subtract:</p><p><span class="stack">  4 yd 1 ft 3 in.
+− 2 yd 1 ft 9 in.</span></p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>Borrow: \(4\text{ yd }1\text{ ft }3\text{ in.} = 3\text{ yd }3\text{ ft }15\text{ in.}\) Then subtract:</p><p class="ans">Answer: \(\mathbf{1\text{ yd }2\text{ ft }6\text{ in.}}\)</p></div></article>
+
+<!-- 26 -->
+<article class="card"><div class="qhead"><span class="num">26.</span></div>
+<div class="q"><p>\(18.00 \div 0.06\)</p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>Multiply both numbers by \(100\) to clear the decimal:</p><p>\[1800 \div 6 = 300\]</p><p class="ans">Answer: \(\mathbf{300}\)</p></div></article>
+
+<!-- 27 -->
+<article class="card"><div class="qhead"><span class="num">27.</span></div>
+<div class="q"><p>How would you estimate the quotient when \(35.675\) is divided by \(2\frac78\)? What is your estimate?</p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>Round to numbers that divide easily: \(35.675 \approx 36\) and \(2\frac78 \approx 3\).</p><p>\[36 \div 3 = 12\]</p><p class="ans">Estimate: about \(\mathbf{12}\)</p></div></article>
+
+<!-- 28 -->
+<article class="card"><div class="qhead"><span class="num">28.</span><span class="tag">Discuss</span></div>
+<div class="q"><p>A spinner is spun once. Derrick says the sample space is \(\{1, 2, 3\}\). Jorge says the sample space is \(\{1, 1, 1, 2, 2, 3\}\). Whose sample space is better? Explain why.</p>
+<figure class="fig">
+<svg width="240" height="240" viewBox="0 0 240 240" role="img" aria-label="Spinner with six equal sectors labeled 1, 3, 1, 2, 1, 2">
+  <circle cx="120" cy="120" r="105" fill="none" stroke="#1e2a26" stroke-width="2.5"/>
+  <polyline points="120,120 120,15" fill="none" stroke="#1e2a26" stroke-width="1.8"/>
+  <polyline points="120,120 211,172" fill="none" stroke="#1e2a26" stroke-width="1.8"/>
+  <polyline points="120,120 29,172" fill="none" stroke="#1e2a26" stroke-width="1.8"/>
+  <polyline points="120,120 120,225" fill="none" stroke="#1e2a26" stroke-width="0" />
+  <line x1="120" y1="120" x2="211" y2="68" stroke="#1e2a26" stroke-width="1.8"/>
+  <line x1="120" y1="120" x2="29" y2="68" stroke="#1e2a26" stroke-width="1.8"/>
+  <line x1="120" y1="120" x2="120" y2="225" stroke="#1e2a26" stroke-width="1.8"/>
+  <!-- labels: sectors clockwise from top-right: 1,3,1,2,1,2 -->
+  <text x="155" y="75" font-size="20" text-anchor="middle">1</text>
+  <text x="185" y="140" font-size="20" text-anchor="middle">3</text>
+  <text x="155" y="195" font-size="20" text-anchor="middle">1</text>
+  <text x="85" y="195" font-size="20" text-anchor="middle">2</text>
+  <text x="52" y="140" font-size="20" text-anchor="middle">1</text>
+  <text x="85" y="75" font-size="20" text-anchor="middle">2</text>
+  <circle cx="120" cy="120" r="5" fill="#1e2a26"/>
+  <line x1="120" y1="120" x2="148" y2="88" stroke="#0f6b4f" stroke-width="4"/>
+  <polygon points="148,88 138,90 146,100" fill="#0f6b4f"/>
+</svg>
+<figcaption>Six equal sectors: three 1s, two 2s, one 3.</figcaption>
+</figure></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p><strong>Jorge's</strong> sample space is better for probability. The spinner has six equally likely sectors — three \(1\)s, two \(2\)s, and one \(3\) — so \(P(1)=\frac36\), \(P(2)=\frac26\), and \(P(3)=\frac16\). Derrick's list names the possible numbers, but it hides that they are <em>not</em> equally likely.</p><p class="ans">Answer: <strong>Jorge's</strong> — it shows how often each number appears.</p></div></article>
+
+<!-- 29 -->
+<article class="card"><div class="qhead"><span class="num">29.</span></div>
+<div class="q"><p>Evaluate: \(LWH\) if \(L = 0.5\), \(W = 0.2\), and \(H = 0.1\).</p></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>\[LWH = 0.5 \cdot 0.2 \cdot 0.1 = 0.1 \cdot 0.1 = 0.01\]</p><p class="ans">Answer: \(\mathbf{0.01}\)</p></div></article>
+
+<!-- 30 -->
+<article class="card"><div class="qhead"><span class="num">30.</span></div>
+<div class="q"><p>This quadrilateral is a rectangle. Find the measures of \(\angle a\), \(\angle b\), and \(\angle c\). Name a pair of angles in the quadrilateral that are complementary.</p>
+<figure class="fig">
+<svg width="340" height="210" viewBox="0 0 340 210" role="img" aria-label="Rectangle with diagonal extended at upper right">
+  <!-- rectangle -->
+  <polyline points="30,30 250,30 250,170 30,170 30,30" fill="none" stroke="#1e2a26" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- diagonal + extension -->
+  <polyline points="30,170 250,30 300,2" fill="none" stroke="#1e2a26" stroke-width="2"/>
+  <polygon points="300,2 287,4 294,14" fill="#1e2a26"/>
+  <!-- angle arcs / labels -->
+  <path d="M 78 170 A 48 48 0 0 0 64 143" fill="none" stroke="#1e2a26" stroke-width="1.4"/>
+  <text x="88" y="162" font-size="15">32°</text>
+  <path d="M 214 30 A 36 36 0 0 0 232 48" fill="none" stroke="#1e2a26" stroke-width="1.4"/>
+  <text x="196" y="26" font-size="17" font-style="italic">a</text>
+  <path d="M 250 66 A 36 36 0 0 1 232 48" fill="none" stroke="#1e2a26" stroke-width="1.4"/>
+  <text x="222" y="82" font-size="17" font-style="italic">b</text>
+  <path d="M 268 48 A 28 28 0 0 0 250 62" fill="none" stroke="#1e2a26" stroke-width="1.4"/>
+  <text x="272" y="42" font-size="17" font-style="italic">c</text>
+</svg>
+<figcaption>Diagonal from the lower-left corner (\(32^\circ\)) to the upper-right corner, extended beyond the rectangle.</figcaption>
+</figure></div>
+<button class="btn-sol" type="button">Show solution</button>
+<div class="solution"><p>The diagonal is a transversal cutting parallel top and bottom sides, so \(\angle a\) equals the \(32^\circ\) angle (alternate interior angles): \(\angle a = 32^\circ\).</p><p>The corner of a rectangle is \(90^\circ\), so \(\angle a + \angle b = 90^\circ\): \(\angle b = 90^\circ - 32^\circ = 58^\circ\).</p><p>\(\angle b\) and \(\angle c\) form a linear pair on the extension: \(\angle c = 180^\circ - 58^\circ = 122^\circ\).</p><p class="ans">\(\angle a = \mathbf{32^\circ}\) · \(\angle b = \mathbf{58^\circ}\) · \(\angle c = \mathbf{122^\circ}\)<br>Complementary pair: \(\angle a\) and \(\angle b\) (their measures sum to \(90^\circ\)). The \(32^\circ\) angle and \(\angle b\) are also complementary.</p></div></article>
+
+<footer>12-30Alex · Saxon Math Course 2, Lesson 49 — Lesson Practice a–i and Written Practice 1–30. Check each answer with its Show solution button.</footer>
+</div>
+<script>
+function setSol(btn,open){
+  var sol=btn.parentElement.querySelector('.solution');
+  if(!sol) return;
+  sol.classList.toggle('open',open);
+  btn.textContent=open?'Hide solution':'Show solution';
+}
+document.querySelectorAll('.btn-sol').forEach(function(b){
+  b.addEventListener('click',function(){
+    var sol=b.parentElement.querySelector('.solution');
+    setSol(b, !(sol&&sol.classList.contains('open')));
+  });
+});
+document.getElementById('revealAll').addEventListener('click',function(){
+  document.querySelectorAll('.btn-sol').forEach(function(b){setSol(b,true);});
+});
+document.getElementById('hideAll').addEventListener('click',function(){
+  document.querySelectorAll('.btn-sol').forEach(function(b){setSol(b,false);});
+});
+</script>
+</body>
+</html>
