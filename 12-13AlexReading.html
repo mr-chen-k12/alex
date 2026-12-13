@@ -88,8 +88,9 @@
     padding: 12px 28px; font-size: 1.05rem; font-weight: bold; cursor: pointer;
     font-family: inherit; margin-top: 10px; }
   @media print {
-    .controls-bar, #teacher-audit-panel, .btn-retry { display: none !important; }
-    .option-btn { break-inside: avoid; }
+    .controls-bar, #teacher-audit-panel, .btn-retry, .feedback-box,
+    .score-summary-card, .score-tracker, #reward-section { display: none !important; }
+    .option-btn { break-inside: avoid; border-color: #cbd5e1 !important; background: #fff !important; }
   }
 </style>
 </head>
@@ -196,13 +197,16 @@ function saveAuditData(data) { localStorage.setItem(AUDIT_STORAGE_KEY, JSON.stri
 
 function trackPageLoad(setName) {
   let audit = getAuditData();
-  audit.totalRefreshes += 1;
+  const isRefresh = sessionStorage.getItem("sat_12_13_alex_seen") === "1";
+  sessionStorage.setItem("sat_12_13_alex_seen", "1");
+  if (isRefresh) audit.totalRefreshes += 1;
   const activeProgress = localStorage.getItem(ACTIVE_PROGRESS_KEY);
   if (activeProgress) {
     const prog = JSON.parse(activeProgress);
     const answeredCount = Object.keys(prog.answers || {}).length;
     if (answeredCount > 0 && answeredCount < 10) {
       audit.midQuizRefreshes += 1;
+      localStorage.removeItem(ACTIVE_PROGRESS_KEY);
       audit.events.unshift({
         timestamp: new Date().toLocaleString(),
         type: "⚠️ SUSPICIOUS REFRESH",
@@ -713,6 +717,13 @@ function initApp() {
 }
 
 function switchSet(setName) {
+  if (setName !== currentSetKey) {
+    localStorage.removeItem(ACTIVE_PROGRESS_KEY);
+    let audit = getAuditData();
+    audit.events.unshift({ timestamp: new Date().toLocaleString(), type: "SET_SWITCH",
+      detail: "Switched from " + currentSetKey + " to " + setName });
+    saveAuditData(audit);
+  }
   currentSetKey = setName;
   document.getElementById("set-select").value = setName;
   loadSet(setName);
@@ -799,6 +810,7 @@ function checkSetCompletion() {
 }
 
 function resetCurrentSet() {
+  localStorage.removeItem(ACTIVE_PROGRESS_KEY);
   trackManualReset(currentSetKey);
   loadSet(currentSetKey);
 }
